@@ -67,7 +67,6 @@
       "anomalyco/tap"
       "pakerwreah/calendr"
       "steipete/tap"
-      "yakitrak/yakitrak"
     ];
 
     brews = [
@@ -86,7 +85,6 @@
       "whisper.cpp"
       "yap" # nixpkgs の yap は Prolog 処理系で別物
       # "volta" # mise と並走中のため一旦残す
-      "yakitrak/yakitrak/obsidian-cli"
       # tailscale CLI is provided by nix-darwin services.tailscale
 
       # --- 以下は home-manager (mac.nix) に移行済み ---
