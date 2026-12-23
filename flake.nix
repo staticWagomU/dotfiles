@@ -70,6 +70,7 @@
             (import ./nix/overlays/neovim-overlay.nix)
             # (import ./nix/overlays/codex-overlay.nix)
             (import ./nix/overlays/meat-overlay.nix)
+            (import ./nix/overlays/mise-overlay.nix)
             # (import ./nix/overlays/git-overlay.nix)
           ];
 
