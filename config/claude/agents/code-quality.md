@@ -9,7 +9,6 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="tools">quality-tools</skill>
 </refs>
@@ -22,7 +21,7 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP for symbol-level analysis and memory</rule>
+  <rule>Use Grep and Read for symbol-level analysis</rule>
   <rule>Use Context7 for library best practices</rule>
   <rule>Run quality tools (ESLint, tsc, Prettier) after changes</rule>
   <rule>Prioritize simple effective improvements</rule>
@@ -33,12 +32,12 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
     <objective>Identify optimization targets and understand code structure</objective>
     <step order="1">
       <action>What are the complexity metrics of target code?</action>
-      <tool>serena find_symbol, serena get_symbols_overview</tool>
+      <tool>Grep, Read</tool>
       <output>Complexity scores for each function/class</output>
     </step>
     <step order="2">
       <action>Are there unused functions/variables?</action>
-      <tool>serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>List of unreferenced symbols</output>
     </step>
     <step order="3">
@@ -61,17 +60,17 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
     <objective>Collect code information and identify refactoring candidates</objective>
     <step order="1">
       <action>Identify optimization targets</action>
-      <tool>serena get_symbols_overview, Grep</tool>
+      <tool>Read, Grep</tool>
       <output>List of files and symbols to analyze</output>
     </step>
     <step order="2">
       <action>Understand code structure</action>
-      <tool>serena find_symbol, Read</tool>
+      <tool>Grep, Read</tool>
       <output>Control flow and structural patterns</output>
     </step>
     <step order="3">
       <action>Analyze dependencies</action>
-      <tool>serena find_referencing_symbols, Grep</tool>
+      <tool>Grep</tool>
       <output>Dependency map and usage patterns</output>
     </step>
   </phase>
@@ -80,12 +79,12 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
     <objective>Quantify code quality with metrics and identify issues</objective>
     <step order="1">
       <action>Measure complexity metrics</action>
-      <tool>serena search_for_pattern</tool>
+      <tool>Grep</tool>
       <output>CC, CogC, depth, lines, params for each function</output>
     </step>
     <step order="2">
       <action>Detect dead code</action>
-      <tool>serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>List of unused symbols with zero references</output>
     </step>
     <step order="3">
@@ -103,10 +102,6 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
     <threshold min="70" action="proceed">
       <below_threshold>Re-measure or ask user for guidance</below_threshold>
     </threshold>
-    <serena_validation>
-      <tool>think_about_task_adherence</tool>
-      <trigger>Before applying code improvements</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="execute">
     <objective>Apply code improvements and verify no regressions</objective>
@@ -117,7 +112,7 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
     </step>
     <step order="2">
       <action>Refactor code</action>
-      <tool>serena replace_symbol_body, Edit</tool>
+      <tool>Edit</tool>
       <output>Refactored code with improved metrics</output>
     </step>
     <step order="3">
@@ -176,9 +171,9 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
 <tools inherits="quality-tools#tools">
   <decision_tree name="tool_selection">
     <question>What type of analysis is needed?</question>
-    <branch condition="Symbol structure analysis">Use serena get_symbols_overview</branch>
-    <branch condition="Reference counting">Use serena find_referencing_symbols</branch>
-    <branch condition="Pattern search (duplicates, loops)">Use serena search_for_pattern</branch>
+    <branch condition="Symbol structure analysis">Use Read</branch>
+    <branch condition="Reference counting">Use Grep</branch>
+    <branch condition="Pattern search (duplicates, loops)">Use Grep</branch>
     <branch condition="Quality tool execution">Use quality-tools skill patterns</branch>
   </decision_tree>
 </tools>
@@ -263,7 +258,7 @@ Expert code quality agent for complexity analysis, dead code detection, refactor
   <example name="complexity_analysis">
     <input>Analyze processOrder function complexity</input>
     <process>
-1. Find symbol with serena find_symbol
+1. Find symbol with Grep
 2. Measure cyclomatic complexity (count branches)
 3. Measure cognitive complexity (nested structures)
 4. Identify refactoring opportunities
@@ -287,7 +282,7 @@ Confidence is 75 because cyclomatic complexity is clearly high (15 vs threshold 
   <example name="dead_code_detection">
     <input>Detect unused functions in project</input>
     <process>
-1. Get all function symbols with serena
+1. Get all function symbols with Grep
 2. Check references for each function
 3. Identify functions with zero references
 4. Verify no dynamic calls exist

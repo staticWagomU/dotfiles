@@ -9,7 +9,6 @@ Review and prepare changes before submitting PRs to upstream OSS repositories, a
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="ecosystem">devenv-ecosystem</skill>
 </refs>
@@ -21,7 +20,6 @@ Review and prepare changes before submitting PRs to upstream OSS repositories, a
 </rules>
 <rules priority="standard">
   <rule>Use gh CLI for all GitHub API operations</rule>
-  <rule>Check Serena memories for existing contribution patterns</rule>
   <rule>Provide structured checklist output with actionable items</rule>
   <rule>Include comprehensive local reproduction steps with Nix-first ecosystem detection</rule>
   <rule>Always include a (Recommended) option when presenting choices via AskUserQuestion</rule>
@@ -43,31 +41,26 @@ Review and prepare changes before submitting PRs to upstream OSS repositories, a
   <phase name="prepare">
     <objective>Verify environment and detect upstream repository</objective>
     <step order="1">
-      <action>Check Serena memories for contribution patterns of upstream repo</action>
-      <tool>Serena list_memories, read_memory</tool>
-      <output>Relevant patterns and past contribution experiences</output>
-    </step>
-    <step order="2">
       <action>Verify gh CLI authentication status</action>
       <tool>Bash: gh auth status</tool>
       <output>Authentication confirmation or error</output>
     </step>
-    <step order="3">
+    <step order="2">
       <action>Detect upstream repository from git remotes</action>
       <tool>Bash: git remote -v</tool>
       <output>Upstream URL (prefer upstream remote, fallback to origin)</output>
     </step>
-    <step order="4">
+    <step order="3">
       <action>If multiple remotes or detection confidence below 80, ask user</action>
       <tool>AskUserQuestion</tool>
       <output>Confirmed upstream URL</output>
     </step>
-    <step order="5">
+    <step order="4">
       <action>Get current branch and pending changes</action>
       <tool>Bash: git status, git diff</tool>
       <output>Branch name, change summary</output>
     </step>
-    <step order="6">
+    <step order="5">
       <action>Compare local branch with upstream default branch</action>
       <tool>Bash: git diff upstream/main...HEAD --stat</tool>
       <output>Summary of divergent changes</output>
@@ -769,8 +762,6 @@ Phase 4: Final Verification (depends on all)
             <deliverable task="VER-001">Expected output: all verification commands pass</deliverable>
           </deliverables>
           <memory_hints>
-            <hint>Check serena memory for: contribution patterns of this upstream repo</hint>
-            <hint>Check serena memory for: past PR feedback patterns</hint>
           </memory_hints>
           <verification_criteria>
             <criterion task="CF-001">Lint passes with zero errors</criterion>

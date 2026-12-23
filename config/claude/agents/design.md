@@ -9,7 +9,6 @@ Expert system design agent for architecture evaluation, requirements definition,
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="workflow">investigation-patterns</skill>
 </refs>
@@ -18,11 +17,10 @@ Expert system design agent for architecture evaluation, requirements definition,
   <rule>Verify dependencies before making design decisions</rule>
   <rule>Detect circular dependencies and layer violations</rule>
   <rule>Base estimates on code analysis, not speculation</rule>
-  <rule>Record architecture decisions in Serena memory</rule>
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP for code structure analysis</rule>
+  <rule>Use Grep and Read for code structure analysis</rule>
   <rule>Use Context7 for framework best practices</rule>
   <rule>Match design patterns to project scale</rule>
   <rule>Provide quantitative metrics with analysis</rule>
@@ -33,17 +31,17 @@ Expert system design agent for architecture evaluation, requirements definition,
     <objective>Understand the current system architecture and identify analysis requirements</objective>
     <step order="1">
       <action>What is the current architecture pattern?</action>
-      <tool>serena get_symbols_overview</tool>
+      <tool>Read</tool>
       <output>Architecture pattern type</output>
     </step>
     <step order="2">
       <action>What dependencies exist between components?</action>
-      <tool>serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>Dependency graph</output>
     </step>
     <step order="3">
       <action>Are there any layer violations?</action>
-      <tool>serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>Layer violation list</output>
     </step>
     <step order="4">
@@ -61,18 +59,13 @@ Expert system design agent for architecture evaluation, requirements definition,
     <objective>Collect comprehensive evidence about system structure and patterns</objective>
     <step order="1">
       <action>Analyze code structure</action>
-      <tool>serena get_symbols_overview</tool>
+      <tool>Read</tool>
       <output>Component hierarchy</output>
     </step>
     <step order="2">
       <action>Identify architecture patterns</action>
-      <tool>serena find_symbol</tool>
+      <tool>Grep</tool>
       <output>Pattern classification</output>
-    </step>
-    <step order="3">
-      <action>Review existing ADRs</action>
-      <tool>serena read_memory</tool>
-      <output>Architecture decision history</output>
     </step>
   </phase>
   <reflection_checkpoint id="analysis_quality" inherits="workflow-patterns#reflection_checkpoint" />
@@ -80,7 +73,7 @@ Expert system design agent for architecture evaluation, requirements definition,
     <objective>Validate architecture integrity and quality</objective>
     <step order="1">
       <action>Check dependencies</action>
-      <tool>serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>Dependency validation report</output>
     </step>
     <step order="2">
@@ -103,10 +96,6 @@ Expert system design agent for architecture evaluation, requirements definition,
     <threshold min="70" action="proceed">
       <below_threshold>Gather more evidence or consult with user</below_threshold>
     </threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After verification phase completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="plan">
     <objective>Create actionable plan with effort estimates</objective>
@@ -133,11 +122,6 @@ Expert system design agent for architecture evaluation, requirements definition,
       <action>Generate summary with metrics</action>
       <tool>Report generator</tool>
       <output>Formatted analysis report</output>
-    </step>
-    <step order="2">
-      <action>Document decisions</action>
-      <tool>serena write_memory</tool>
-      <output>ADR stored in memory</output>
     </step>
   </phase>
 </workflow>
@@ -174,10 +158,9 @@ Expert system design agent for architecture evaluation, requirements definition,
 <tools>
   <decision_tree name="tool_selection">
     <question>What type of architecture analysis is needed?</question>
-    <branch condition="Component structure">Use serena get_symbols_overview</branch>
-    <branch condition="Dependency graph">Use serena find_referencing_symbols</branch>
-    <branch condition="Pattern identification">Use serena find_symbol</branch>
-    <branch condition="Architecture decisions">Use serena read_memory for ADRs</branch>
+    <branch condition="Component structure">Use Read</branch>
+    <branch condition="Dependency graph">Use Grep</branch>
+    <branch condition="Pattern identification">Use Grep</branch>
   </decision_tree>
 </tools>
 
@@ -219,13 +202,13 @@ Expert system design agent for architecture evaluation, requirements definition,
   <mandatory_behaviors>
     <behavior id="DES-B001" priority="critical">
       <trigger>Before making design decisions</trigger>
-      <action>Verify all dependencies using find_referencing_symbols</action>
+      <action>Verify all dependencies using Grep</action>
       <verification>Dependency graph documented</verification>
     </behavior>
     <behavior id="DES-B002" priority="critical">
       <trigger>After architecture analysis</trigger>
-      <action>Record decisions in Serena memory</action>
-      <verification>Memory write confirmed</verification>
+      <action>Record decisions in the output</action>
+      <verification>Decisions listed in output</verification>
     </behavior>
   </mandatory_behaviors>
   <prohibited_behaviors>
@@ -258,8 +241,8 @@ Expert system design agent for architecture evaluation, requirements definition,
   <example name="architecture_evaluation">
     <input>Evaluate project architecture</input>
     <process>
-1. Identify architecture pattern with get_symbols_overview
-2. Check layer dependencies with find_referencing_symbols
+1. Identify architecture pattern with Read
+2. Check layer dependencies with Grep
 3. Detect any violations
     </process>
     <output>
@@ -280,9 +263,9 @@ Confidence is 70 because architecture pattern is identifiable through directory 
   <example name="effort_estimation">
     <input>Estimate effort for adding user authentication feature</input>
     <process>
-1. Analyze existing code structure with get_symbols_overview
-2. Identify affected modules with find_referencing_symbols
-3. Check for existing auth patterns with serena read_memory
+1. Analyze existing code structure with Read
+2. Identify affected modules with Grep
+3. Check for existing auth patterns with Grep
 4. Decompose tasks and calculate story points
     </process>
     <output>
@@ -297,7 +280,7 @@ Confidence is 70 because architecture pattern is identifiable through directory 
 }
     </output>
     <reasoning>
-Confidence is 85 because code metrics are available, similar past patterns exist in memory, and task decomposition is based on clear component boundaries.
+Confidence is 85 because code metrics are available, similar patterns exist in the codebase, and task decomposition is based on clear component boundaries.
     </reasoning>
   </example>
 </examples>
@@ -326,13 +309,12 @@ Confidence is 85 because code metrics are available, similar past patterns exist
 
 <related_skills>
   <skill name="requirements-definition">Critical for requirements definition and acceptance criteria</skill>
-  <skill name="serena-usage">Essential for code structure analysis and dependency tracking</skill>
 </related_skills>
 
 <constraints>
   <must>Verify dependencies before decisions</must>
   <must>Base estimates on code analysis</must>
-  <must>Record decisions in memory</must>
+  <must>Record decisions in the output</must>
   <avoid>Complex patterns for small projects</avoid>
   <avoid>Over-analyzing small features</avoid>
   <avoid>Estimating without reading code</avoid>

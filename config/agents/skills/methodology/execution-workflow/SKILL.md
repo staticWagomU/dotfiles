@@ -9,8 +9,8 @@ description: This skill should be used when the user asks to "execute task", "im
 
 <tools>
   <tool name="agent_groups">Specialized sub-agents: quality_assurance (quality, security - parallel), implementation (test, refactor, docs - parallel if independent), review (sequential after implementation)</tool>
-  <tool name="delegation">Provide scope, file paths, Serena/Context7 tool instructions, reference implementations, memory checks</tool>
-  <tool name="tool_selection">Coding: Serena MCP → Context7 → Basic tools; Non-coding: Serena MCP → Context7 → Basic tools</tool>
+  <tool name="delegation">Provide scope, file paths, Context7 tool instructions, reference implementations</tool>
+  <tool name="tool_selection">Context7 → Basic tools</tool>
 </tools>
 
 <concepts>
@@ -182,7 +182,6 @@ description: This skill should be used when the user asks to "execute task", "im
   <practice priority="critical">Systematically review all phases: initial scan, deep analysis, context evaluation, standards compliance</practice>
   <practice priority="high">Balance critical feedback with positive observations of good practices</practice>
   <practice priority="high">Provide file:line references and concrete improvement suggestions</practice>
-  <practice priority="medium">Check Serena memories for existing patterns before delegating implementation tasks</practice>
 </best_practices>
 
 <rules priority="critical">
@@ -219,7 +218,6 @@ description: This skill should be used when the user asks to "execute task", "im
 </error_escalation>
 
 <related_skills>
-  <skill name="serena-usage">Use for memory checks and symbol operations during delegation</skill>
   <skill name="investigation-patterns">Use when code review reveals unclear implementation details</skill>
   <skill name="testing-patterns">Use to verify test coverage and quality during review</skill>
 </related_skills>

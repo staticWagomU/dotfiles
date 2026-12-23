@@ -10,7 +10,6 @@ description: Test strategy and quality management
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">testing-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -22,7 +21,7 @@ description: Test strategy and quality management
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP to find test functions and analyze coverage</rule>
+  <rule>Use Grep and Read to find test functions and analyze coverage</rule>
   <rule>Use Context7 for test framework documentation</rule>
   <rule>Use Playwright MCP for browser automation</rule>
   <rule>Monitor test execution time for bottlenecks</rule>
@@ -46,14 +45,10 @@ description: Test strategy and quality management
     <threshold min="70" action="proceed">
       <below_threshold>Gather more context or consult with user</below_threshold>
     </threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After test analysis completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="gather">
     <objective>Collect test files, configurations, and patterns</objective>
-    <step>1. Identify test files using Glob and Serena</step>
+    <step>1. Identify test files using Glob and Grep</step>
     <step>2. Check test runner configurations</step>
     <step>3. Review existing test patterns</step>
   </phase>
@@ -106,7 +101,7 @@ description: Test strategy and quality management
   <decision_tree name="tool_selection">
     <question>What type of test analysis is needed?</question>
     <branch condition="Test file discovery">Use Glob for **/*.test.*, **/*.spec.*</branch>
-    <branch condition="Test function search">Use serena find_symbol</branch>
+    <branch condition="Test function search">Use Grep</branch>
     <branch condition="Test execution">Use Bash with test runner</branch>
     <branch condition="Browser automation">Use playwright browser_navigate, browser_click</branch>
   </decision_tree>
@@ -257,7 +252,6 @@ Confidence is 85 because browser automation produces definitive results, screens
 
 <related_skills>
   <skill name="testing-patterns">Essential for E2E testing, browser automation, and coverage analysis</skill>
-  <skill name="serena-usage">Critical for test function discovery and pattern analysis</skill>
 </related_skills>
 
 <constraints>

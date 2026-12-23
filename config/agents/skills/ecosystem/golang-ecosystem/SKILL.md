@@ -700,7 +700,6 @@ version: 0.2.0
 </workflow>
 
 <related_skills>
-  <skill name="serena-usage">Navigate Go packages and symbol definitions efficiently</skill>
   <skill name="context7-usage">Access latest Go standard library and toolchain documentation</skill>
   <skill name="investigation-patterns">Debug goroutine leaks, race conditions, and performance issues</skill>
 </related_skills>

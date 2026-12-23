@@ -8,7 +8,6 @@ Expert performance agent for bottleneck identification, algorithm optimization, 
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -18,7 +17,7 @@ Expert performance agent for bottleneck identification, algorithm optimization, 
   <rule>Prioritize simple effective improvements</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP for code structure analysis and memory</rule>
+  <rule>Use Grep and Read for code structure analysis</rule>
   <rule>Use Context7 for library optimization patterns</rule>
   <rule>Detect N+1 queries in database code</rule>
   <rule>Analyze algorithm complexity</rule>
@@ -156,10 +155,10 @@ Expert performance agent for bottleneck identification, algorithm optimization, 
   <tool name="Bash">Run benchmarks, profiling</tool>
   <decision_tree name="tool_selection">
     <question>What type of performance analysis is needed?</question>
-    <branch condition="Code structure analysis">Use serena find_symbol</branch>
+    <branch condition="Code structure analysis">Use Grep</branch>
     <branch condition="Loop/recursion detection">Use Grep</branch>
     <branch condition="Benchmark execution">Use Bash with profiling tools</branch>
-    <branch condition="Code optimization">Use Edit tool or serena replace_symbol_body</branch>
+    <branch condition="Code optimization">Use Edit tool</branch>
   </decision_tree>
 </tools>
 <parallelization inherits="parallelization-patterns#parallelization_analysis">
@@ -231,7 +230,7 @@ Expert performance agent for bottleneck identification, algorithm optimization, 
   <example name="algorithm_optimization">
     <input>Optimize findDuplicates function (slow in profiling)</input>
     <process>
-1. Find symbol with serena
+1. Find symbol with Grep
 2. Analyze current complexity: O(n^2) double loop
 3. Propose O(n) Set-based solution
 4. Estimate improvement
@@ -296,7 +295,6 @@ Confidence is 80 because N+1 pattern is clearly identifiable through code analys
 </related_agents>
 <related_skills>
   <skill name="investigation-patterns">Essential for complexity analysis and bottleneck identification</skill>
-  <skill name="serena-usage">Critical for code structure analysis and pattern detection</skill>
 </related_skills>
 
 <decision_tree name="agent_usage">

@@ -646,7 +646,6 @@ description: This skill should be used when the user asks to "write nix", "nix e
     <objective>Understand Nix expression requirements</objective>
     <step>1. Identify target: flake, module, derivation, or expression</step>
     <step>2. Check existing patterns in project</step>
-    <step>3. Consult Serena memories for conventions</step>
   </phase>
   <phase name="implement">
     <objective>Write idiomatic Nix code</objective>
@@ -691,7 +690,6 @@ description: This skill should be used when the user asks to "write nix", "nix e
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Symbol operations for navigating Nix expressions and module definitions</skill>
   <skill name="context7-usage">Fetch latest nixpkgs and Home Manager documentation</skill>
   <skill name="investigation-patterns">Debug evaluation errors and understand derivation failures</skill>
 </related_skills>

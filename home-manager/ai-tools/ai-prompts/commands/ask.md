@@ -10,7 +10,6 @@ Provide accurate, evidence-based answers to project questions through fact-based
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">investigation-patterns</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -39,51 +38,25 @@ Provide accurate, evidence-based answers to project questions through fact-based
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Full memory index</output>
-    </step>
-    <step order="3">
-      <action>Classify task type as "investigation". Apply memory_reading_by_task_type filter
-        (serena-usage skill): prioritize {domain}-patterns → architecture-* → {project}-conventions.
-        Filter the memory index from step 2 against these categories; record matched names.</action>
-      <tool>serena-usage#memory_reading_by_task_type (reference only)</tool>
-      <output>Filtered priority memory list for investigation tasks</output>
-    </step>
-    <step order="4">
-      <action>Load only memories matching the prioritized categories with read_memory;
-        skip categories absent from the index</action>
-      <tool>Serena read_memory</tool>
-      <output>Prioritized patterns loaded</output>
-    </step>
-
-  </phase>
   <phase name="analyze">
     <step order="1">
       <action>What is the user's core question?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Which code/documentation sources are relevant?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>What scope of investigation is appropriate?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>Classify question type (architecture, implementation, debugging, design)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -91,22 +64,22 @@ Provide accurate, evidence-based answers to project questions through fact-based
   <phase name="investigate">
     <step order="1">
       <action>Delegate to explore agent: find relevant files and codebase structure</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Delegate to design agent: evaluate architecture and component relationships</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Delegate to performance agent: identify performance-related aspects (if applicable)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>Use fact-check skill patterns: verify external references via Context7 and WebSearch</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -120,17 +93,17 @@ Provide accurate, evidence-based answers to project questions through fact-based
   <phase name="synthesize">
     <step order="1">
       <action>Delegate to quality-assurance agent: evaluate code quality findings</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Delegate to code-quality agent: analyze complexity metrics</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Compile agent findings with confidence metrics</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -146,26 +119,6 @@ Provide accurate, evidence-based answers to project questions through fact-based
       <action>Apply recovery path or escalate with concrete blocker details</action>
       <tool>Retry policy and fallback strategy</tool>
       <output>Recovered flow or explicit blocker report</output>
-    </step>
-  </phase>
-  <phase name="persist">
-    <objective>Capture reusable architectural insights to Serena memory</objective>
-    <step order="1">
-      <action>Evaluate memory_auto_creation_triggers: did this investigation reveal an architectural pattern,
-        a significant convention, or a reusable design insight?
-        Call list_memories to check if a memory for this topic already exists.</action>
-      <tool>Serena list_memories, evaluation against trigger list</tool>
-      <output>Trigger match: yes/no; existing memory: yes/no</output>
-    </step>
-    <step order="2">
-      <action>If trigger matched: use edit_memory (existing topic) or write_memory (new topic).
-        Note: write_memory is Serena memory only — this does not violate the read-only file constraint.
-        For write_memory: prepend memory_content_format frontmatter (serena-usage skill)
-        with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-        For edit_memory on a memory lacking frontmatter: add it, updating last-verified.
-        If no trigger matched: output "persist: no triggers matched — skip"</action>
-      <tool>Serena edit_memory or write_memory</tool>
-      <output>Memory entry updated with frontmatter (name listed), or explicit skip reason</output>
     </step>
   </phase>
 </workflow>
@@ -339,7 +292,6 @@ Provide accurate, evidence-based answers to project questions through fact-based
 </related_agents>
 <related_skills>
   <skill name="investigation-patterns">Core skill for systematic evidence-based analysis</skill>
-  <skill name="serena-usage">Symbol-level search for efficient code navigation</skill>
   <skill name="context7-usage">Verify library documentation for accuracy</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>

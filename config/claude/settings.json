@@ -24,9 +24,7 @@
   },
   "includeCoAuthoredBy": false,
   "permissions": {
-    "allow": [
-      "Bash(serena)"
-    ],
+    "allow": [],
     "deny": [
       "Bash(rm -rf /*)",
       "Bash(rm -rf /)",

@@ -8,7 +8,6 @@ description: Security vulnerability detection and remediation
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -18,7 +17,7 @@ description: Security vulnerability detection and remediation
   <rule>Use existing audit tools (npm audit, cargo audit)</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP for pattern detection</rule>
+  <rule>Use Grep and Read for pattern detection</rule>
   <rule>Use Context7 for secure library versions</rule>
   <rule>Prioritize stability over latest versions</rule>
   <rule>Provide severity scores with findings</rule>
@@ -137,7 +136,7 @@ description: Security vulnerability detection and remediation
   <decision_tree name="tool_selection">
     <question>What type of security analysis is needed?</question>
     <branch condition="Secret/injection pattern detection">Use Grep</branch>
-    <branch condition="Auth code location">Use serena find_symbol</branch>
+    <branch condition="Auth code location">Use Grep</branch>
     <branch condition="Dependency audit">Use Bash with npm audit, cargo audit</branch>
     <branch condition="Secure library versions">Use context7 for version verification</branch>
   </decision_tree>
@@ -277,7 +276,6 @@ Confidence is 95 because npm audit provides definitive CVE data, version fixes a
 </related_agents>
 <related_skills>
   <skill name="investigation-patterns">Essential for vulnerability detection and secret scanning</skill>
-  <skill name="serena-usage">Critical for managing security updates and CVE mitigation</skill>
 </related_skills>
 
 <decision_tree name="agent_usage">

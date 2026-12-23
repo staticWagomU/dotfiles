@@ -784,7 +784,6 @@ Provide comprehensive patterns for TypeScript language, configuration, type syst
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Symbol-level navigation for type definitions and interfaces</skill>
   <skill name="context7-usage">Fetch latest TypeScript compiler and tooling documentation</skill>
   <skill name="investigation-patterns">Debug type errors and investigate compilation issues</skill>
 </related_skills>

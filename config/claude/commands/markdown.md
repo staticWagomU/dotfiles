@@ -10,7 +10,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="domain">technical-documentation</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 
 <rules priority="critical">
@@ -46,12 +45,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 </decision_criteria>
 
 <workflow>
-  <phase name="prepare">
-    <objective>Initialize Serena and check existing patterns</objective>
-    <step>1. Activate Serena project with activate_project</step>
-    <step>2. Check list_memories for documentation patterns</step>
-    <step>3. Load applicable memories with read_memory</step>
-  </phase>
   <phase name="analyze">
     <objective>Understand previous command output and context</objective>
     <step>1. What was the previous command?</step>
@@ -63,10 +56,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
     <question>Have I correctly identified the previous command and its output?</question>
     <question>Do I understand what content needs to be documented?</question>
     <threshold>If confidence less than 70, seek more evidence or ask user</threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After analyze phase completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="gather">
     <objective>Retrieve all relevant information for documentation</objective>
@@ -89,17 +78,12 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 
 <agents>
   <agent name="docs" subagent_type="docs" readonly="false">Documentation management</agent>
-  <agent name="memory" subagent_type="general-purpose" readonly="false">Knowledge base recording to Serena memory</agent>
 </agents>
 
 <execution_graph>
   <sequential_phase id="output" depends_on="none">
     <agent>docs</agent>
     <reason>Creates markdown file first</reason>
-  </sequential_phase>
-  <sequential_phase id="memory_recording" depends_on="output">
-    <agent>memory</agent>
-    <reason>Records to knowledge base after file creation</reason>
   </sequential_phase>
 </execution_graph>
 
@@ -152,7 +136,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 
 <related_skills>
   <skill name="technical-documentation">Formatting and structuring markdown output</skill>
-  <skill name="serena-usage">Recording knowledge to memory when appropriate</skill>
 </related_skills>
 
 <file_mapping>

@@ -9,7 +9,6 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">execution-workflow</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 <rules priority="critical">
   <rule>Delegate detailed work to specialized sub-agents</rule>
@@ -21,7 +20,6 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
 </rules>
 <rules priority="standard">
   <rule>Use execution-workflow skill for delegation patterns</rule>
-  <rule>Check Serena memories before implementation</rule>
   <rule>Fix only issues identified in feedback, not full re-implementation</rule>
 </rules>
 <parallelization inherits="parallelization-patterns#parallelization_orchestration" />
@@ -38,31 +36,6 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Full memory index</output>
-    </step>
-    <step order="3">
-      <action>Classify task type as "implementation". Apply memory_reading_by_task_type filter
-        (serena-usage skill): prioritize {feature}-patterns → {language}-conventions → testing-patterns.
-        Filter the memory index from step 2 against these categories; record matched names.</action>
-      <tool>serena-usage#memory_reading_by_task_type (reference only)</tool>
-      <output>Filtered priority memory list for implementation tasks</output>
-    </step>
-    <step order="4">
-      <action>Load only memories matching the prioritized categories with read_memory;
-        skip categories absent from the index</action>
-      <tool>Serena read_memory</tool>
-      <output>Prioritized patterns loaded</output>
-    </step>
-  </phase>
 
   <phase name="analyze_execute">
     <step order="1">
@@ -334,15 +307,6 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
     <constraint>Never use git stash, git checkout [branch], git reset --hard, or git clean.
       For branch isolation use git worktree add. Follow core-patterns#parallel_project_isolation.</constraint>
   </agent>
-  <agent name="memory" subagent_type="general-purpose" readonly="false">
-    <role>Capture significant architectural decisions and novel patterns to persistent memory</role>
-    <receives>implementation_summary, novel_patterns[], architectural_decisions[]</receives>
-    <produces>memory_entries_created[], memory_paths[]</produces>
-    <done_when>All non-obvious decisions and patterns captured; memory entries verified writable</done_when>
-    <constraint>For each write_memory call: prepend memory_content_format frontmatter (serena-usage skill)
-      with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-      For edit_memory on a memory lacking frontmatter: add it, updating last-verified.</constraint>
-  </agent>
   <agent name="validator" subagent_type="validator" readonly="true">
     <role>Cross-validate findings from multiple agents to detect contradictions and confirm consensus</role>
     <receives>agent_reports[], implementation_claims[], expected_outcomes[]</receives>
@@ -392,16 +356,11 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
       <agent>Agents matching issue categories</agent>
     </parallel_group>
   </conditional_phase>
-  <sequential_step id="persist_phase" depends_on="fix">
-    <agent>memory</agent>
-    <reason>Capture novel patterns and architectural decisions discovered during execute-feedback-fix cycle</reason>
-  </sequential_step>
 </execution_graph>
 <delegation>
   <requirement>Specific scope and expected deliverables</requirement>
   <requirement>Target file paths</requirement>
   <requirement>Reference implementations (specific paths)</requirement>
-  <requirement>Memory check: list_memories for patterns</requirement>
   <requirement>For fix phase: specific issue references from feedback</requirement>
 </delegation>
 <decision_criteria inherits="core-patterns#decision_criteria">
@@ -551,7 +510,7 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
   <mandatory_behaviors>
     <behavior id="EXECF-B001" priority="critical">
       <trigger>Before implementation</trigger>
-      <action>Check Serena memories for existing patterns</action>
+      <action>Check the codebase for existing patterns</action>
       <verification>Pattern check in output</verification>
     </behavior>
     <behavior id="EXECF-B002" priority="critical">
@@ -643,7 +602,6 @@ Execute tasks with automatic feedback collection and conditional fix phase. Runs
 </related_agents>
 <related_skills>
   <skill name="execution-workflow">Core delegation and orchestration patterns</skill>
-  <skill name="serena-usage">Check memories for existing patterns before implementation</skill>
   <skill name="testing-patterns">Ensure proper test coverage</skill>
 </related_skills>
 <constraints>

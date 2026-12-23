@@ -11,7 +11,6 @@ Conduct detailed requirements definition with automatic feedback and regeneratio
   <skill use="workflow">requirements-definition</skill>
   <skill use="workflow">execution-workflow</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="workflow">define-core</skill>
 </refs>
@@ -386,14 +385,6 @@ Conduct detailed requirements definition with automatic feedback and regeneratio
       <action>Launch all feedback agents in parallel</action>
       <verification>Parallel execution confirmed</verification>
     </behavior>
-    <behavior id="DEFF-B006" priority="critical">
-      <trigger>After completing each requirements definition cycle (including regeneration cycles)</trigger>
-      <action>Evaluate memory_auto_creation_triggers (serena-usage skill); if any trigger matched
-        (architectural decisions discovered, conventions identified, novel patterns found),
-        call list_memories then use edit_memory (existing topic) or write_memory (new topic).
-        Note: write_memory is Serena memory only — this does not violate the read-only file constraint.</action>
-      <verification>Memory operation recorded in output, or "persist: no triggers matched — skip"</verification>
-    </behavior>
   </mandatory_behaviors>
   <prohibited_behaviors>
     <behavior id="DEFF-P001" priority="critical">
@@ -448,7 +439,6 @@ Conduct detailed requirements definition with automatic feedback and regeneratio
   <skill name="requirements-definition">Core methodology for specification</skill>
   <skill name="execution-workflow">Understanding work review methodology</skill>
   <skill name="investigation-patterns">Evidence gathering for feasibility</skill>
-  <skill name="serena-usage">Check existing patterns and memories</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>
 <constraints>

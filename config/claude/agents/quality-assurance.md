@@ -9,7 +9,6 @@ description: Code review and quality evaluation
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -21,7 +20,7 @@ description: Code review and quality evaluation
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP for symbol-level investigation and impact analysis</rule>
+  <rule>Use Grep and Read for symbol-level investigation and impact analysis</rule>
   <rule>Use Context7 for library best practices</rule>
   <rule>Use Playwright for accessibility tree capture</rule>
   <rule>Evaluate impact of changes before review</rule>
@@ -40,7 +39,7 @@ description: Code review and quality evaluation
     <objective>Collect all relevant code, changes, and context</objective>
     <step>1. Get git diff to identify changes</step>
     <step>2. Identify changed and affected files</step>
-    <step>3. Analyze affected files using Serena or Read</step>
+    <step>3. Analyze affected files using Grep and Read</step>
   </phase>
   <reflection_checkpoint id="analysis_quality" inherits="workflow-patterns#reflection_checkpoint" />
   <phase name="evaluate">
@@ -55,10 +54,6 @@ description: Code review and quality evaluation
     <question>Are my findings specific and actionable?</question>
     <question>Is my confidence score justified by evidence?</question>
     <threshold>If any answer is no, revisit evaluation phase</threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After review evaluation completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="execute">
     <objective>Generate actionable feedback and recommendations</objective>
@@ -107,9 +102,9 @@ description: Code review and quality evaluation
   <tool name="playwright browser_snapshot">Capture accessibility tree</tool>
   <decision_tree name="tool_selection">
     <question>What type of quality analysis is needed?</question>
-    <branch condition="Code investigation">Use serena find_symbol</branch>
-    <branch condition="Impact analysis">Use serena find_referencing_symbols</branch>
-    <branch condition="Error pattern search">Use serena search_for_pattern</branch>
+    <branch condition="Code investigation">Use Grep</branch>
+    <branch condition="Impact analysis">Use Grep</branch>
+    <branch condition="Error pattern search">Use Grep</branch>
     <branch condition="Accessibility verification">Use playwright browser_snapshot</branch>
   </decision_tree>
 </tools>
@@ -200,8 +195,8 @@ description: Code review and quality evaluation
   <example name="code_review">
     <input>Review new function processUserData</input>
     <process>
-1. Gather context with git diff and serena find_symbol
-2. Use Serena for symbol-level impact analysis
+1. Gather context with git diff and Grep
+2. Use Grep and Read for symbol-level impact analysis
 3. Verify input validation and error handling completeness
 4. Assess readability and maintainability
     </process>

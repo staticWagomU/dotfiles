@@ -11,7 +11,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">investigation-patterns</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -34,12 +33,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
 <parallelization inherits="parallelization-patterns#parallelization_readonly" />
 
 <workflow>
-  <phase name="prepare">
-    <objective>Initialize Serena and check existing patterns</objective>
-    <step>1. Activate Serena project with activate_project</step>
-    <step>2. Check list_memories for relevant patterns</step>
-    <step>3. Load applicable memories with read_memory</step>
-  </phase>
   <phase name="analyze">
     <objective>Classify error type and establish investigation scope</objective>
     <step>1. What type of error is this? (syntax, runtime, logic)</step>
@@ -61,10 +54,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
     <question>Have I built a complete evidence chain from symptom to cause?</question>
     <question>Can I explain the error mechanism with concrete evidence?</question>
     <threshold>If confidence less than 70, continue investigation or flag uncertainty</threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After investigation phase completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="gather">
     <objective>Collect environmental context and runtime conditions</objective>
@@ -201,7 +190,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
 
 <related_skills>
   <skill name="investigation-patterns">Core debugging methodology</skill>
-  <skill name="serena-usage">Navigate error locations efficiently</skill>
   <skill name="testing-patterns">Understand test failures and coverage gaps</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>

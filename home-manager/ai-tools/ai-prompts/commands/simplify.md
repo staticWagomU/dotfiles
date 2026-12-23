@@ -8,7 +8,6 @@ Code review and cleanup command that identifies changes via git diff, launches t
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="workflow">execution-workflow</skill>
 </refs>
@@ -21,7 +20,6 @@ Code review and cleanup command that identifies changes via git diff, launches t
 <rules priority="standard">
   <rule>Use git diff for unstaged changes, git diff HEAD for staged changes</rule>
   <rule>If no git changes, review recently modified files mentioned by user</rule>
-  <rule>Check Serena memories for existing utilities before flagging reuse issues</rule>
   <rule>Prefer existing abstractions over new ones</rule>
 </rules>
 <parallelization inherits="parallelization-patterns#parallelization_orchestration" />
@@ -33,48 +31,29 @@ Code review and cleanup command that identifies changes via git diff, launches t
   </inapplicable_traditional_practices>
   <applicable_ai_principles>
     <principle>Provide the complete diff to all three review agents simultaneously; no agent should wait for another since reuse, quality, and efficiency concerns are orthogonal</principle>
-    <principle>Search Serena memories and codebase symbols for existing utilities before flagging any reuse opportunity — avoid false positives that suggest creating what already exists</principle>
     <principle>After aggregation, fix each confirmed issue in-place; skip only genuine false positives and document the reason; never leave the codebase in a partially-reviewed state</principle>
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for existing utility and pattern references</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-    <step order="3">
-      <action>Load applicable memories with read_memory</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-
-  </phase>
   <phase name="identify_changes">
     <step order="1">
       <action>Run git diff to get unstaged changes</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Run git diff HEAD to get staged changes</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>If both are empty, ask user for files or scope to review</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>Combine into a single diff payload for agents</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -87,17 +66,17 @@ Code review and cleanup command that identifies changes via git diff, launches t
   <phase name="review">
     <step order="1">
       <action>Launch Agent 1 (Code Reuse), Agent 2 (Code Quality), Agent 3 (Efficiency) simultaneously</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Each agent receives the full diff and relevant codebase context</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Collect all agent results</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -111,22 +90,22 @@ Code review and cleanup command that identifies changes via git diff, launches t
   <phase name="aggregate">
     <step order="1">
       <action>Merge findings from all three agents</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Deduplicate overlapping issues</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Prioritize by severity: critical, warning, suggestion</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>Identify false positives and mark for skipping</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -134,17 +113,17 @@ Code review and cleanup command that identifies changes via git diff, launches t
   <phase name="fix">
     <step order="1">
       <action>Fix each confirmed issue directly in the codebase</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>For false positives, note the reason and skip</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Verify fixes do not introduce new issues</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 

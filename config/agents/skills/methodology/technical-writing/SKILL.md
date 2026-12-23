@@ -335,7 +335,6 @@ description: This skill should be used when the user asks to "write blog post", 
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Symbol operations for extracting code examples from projects</skill>
   <skill name="context7-usage">Library documentation lookup for accurate technical references</skill>
   <skill name="investigation-patterns">Researching technical topics and verifying claims</skill>
   <skill name="technical-documentation">Creating reference documentation from blog content</skill>

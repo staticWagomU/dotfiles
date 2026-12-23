@@ -461,7 +461,6 @@ description: This skill should be used when working with Rust projects, "Cargo.t
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Navigate trait implementations and module hierarchies</skill>
   <skill name="context7-usage">Fetch Rust book, cargo, and clippy documentation</skill>
   <skill name="investigation-patterns">Debug borrow checker errors, lifetime issues, and performance bottlenecks</skill>
 </related_skills>

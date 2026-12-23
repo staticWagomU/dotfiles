@@ -10,7 +10,6 @@ description: Cross-validation and consensus verification agent
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 
 <rules priority="critical">

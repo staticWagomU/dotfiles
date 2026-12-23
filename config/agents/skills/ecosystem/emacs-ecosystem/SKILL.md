@@ -629,7 +629,6 @@ description: This skill should be used when the user asks to "write elisp", "ema
 
 <related_skills>
   <skill name="org-ecosystem">Org-mode document creation, GTD workflow, Babel, export patterns</skill>
-  <skill name="serena-usage">Symbol operations for elisp code navigation</skill>
   <skill name="context7-usage">Emacs documentation lookup via /websites/emacsdocs</skill>
   <skill name="investigation-patterns">Debugging package conflicts and performance issues</skill>
   <skill name="technical-documentation">Creating package documentation and README files</skill>

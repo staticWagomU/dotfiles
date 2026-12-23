@@ -14,7 +14,7 @@ description: This skill should be used when the user asks to "investigate code",
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena symbol tools before reading entire files</rule>
+  <rule>Use Grep before reading entire files</rule>
   <rule>Independently verify claims rather than confirming assumptions</rule>
   <rule>Document information gaps and unclear points</rule>
   <rule>Check multiple sources to increase confidence</rule>
@@ -45,7 +45,7 @@ description: This skill should be used when the user asks to "investigate code",
       <if_no>Directly examine known sources</if_no>
     </decision_tree>
     <example>
-      Code: Use Serena for symbol search and dependency analysis
+      Code: Use Grep and Read for symbol search and dependency analysis
       Documentation: Check inline comments, README, API docs
       History: Git log for context on changes
       External: Context7 for library documentation
@@ -56,14 +56,13 @@ description: This skill should be used when the user asks to "investigate code",
     <description>Collect evidence systematically using appropriate tools</description>
     <decision_tree name="when_to_use">
       <question>Do you have specific symbols or patterns to investigate?</question>
-      <if_yes>Apply evidence collection with symbol-level tools</if_yes>
+      <if_yes>Apply evidence collection with search tools</if_yes>
       <if_no>Start with source identification to locate relevant areas</if_no>
     </decision_tree>
     <example>
-      find_symbol: Locate specific symbols by name
-      get_symbols_overview: Understand file structure
-      find_referencing_symbols: Trace dependencies
-      search_for_pattern: Find patterns across codebase
+      Glob: Locate files by name
+      Grep: Find definitions, references, and patterns across the codebase
+      Read: Understand file structure and details
     </example>
   </pattern>
 
@@ -120,7 +119,7 @@ description: This skill should be used when the user asks to "investigate code",
     <example>
       Examine error messages and stack traces
       Check logs at relevant timestamps
-      Use Serena for code path analysis
+      Use Grep and Read for code path analysis
       Trace data flow through the system
     </example>
   </pattern>
@@ -184,34 +183,19 @@ description: This skill should be used when the user asks to "investigate code",
 </constraints>
 
 <tools>
-  <tool name="find_symbol">
-    <description>Locate specific symbols by name in the codebase</description>
-    <param name="name_path_pattern">Pattern to match symbol names</param>
-    <param name="relative_path">Optional path to restrict search</param>
-    <param name="depth">Depth to retrieve children (default 0)</param>
-    <use_case>Finding class, function, or variable definitions</use_case>
+  <tool name="Glob">
+    <description>Find files by name pattern</description>
+    <use_case>Locating relevant files and understanding project layout</use_case>
   </tool>
 
-  <tool name="get_symbols_overview">
-    <description>Get high-level structure of a file</description>
-    <param name="relative_path">Path to file to analyze</param>
-    <param name="depth">Depth of symbol tree (default 0)</param>
-    <use_case>Understanding file organization before detailed investigation</use_case>
+  <tool name="Grep">
+    <description>Search for regex patterns across the codebase</description>
+    <use_case>Finding definitions, tracing references, and locating usage patterns</use_case>
   </tool>
 
-  <tool name="find_referencing_symbols">
-    <description>Find all references to a symbol</description>
-    <param name="name_path">Symbol to find references for</param>
-    <param name="relative_path">File containing the symbol</param>
-    <use_case>Tracing dependencies and usage patterns</use_case>
-  </tool>
-
-  <tool name="search_for_pattern">
-    <description>Search for regex patterns across codebase</description>
-    <param name="substring_pattern">Regular expression to search</param>
-    <param name="relative_path">Optional path to restrict search</param>
-    <param name="restrict_search_to_code_files">Limit to code files</param>
-    <use_case>Finding specific patterns or usage across files</use_case>
+  <tool name="Read">
+    <description>Read a file or a line range of it</description>
+    <use_case>Understanding file organization and verifying details before concluding</use_case>
   </tool>
 </tools>
 
@@ -333,7 +317,6 @@ description: This skill should be used when the user asks to "investigate code",
 </concepts>
 
 <related_skills>
-  <skill name="serena-usage">Use for memory operations and symbol-level code navigation</skill>
   <skill name="execution-workflow">Use after investigation to implement fixes with proper delegation</skill>
   <skill name="fact-check">Use to verify external documentation and library behavior</skill>
   <skill name="testing-patterns">Use to add regression tests after fixing identified bugs</skill>
@@ -366,7 +349,7 @@ description: This skill should be used when the user asks to "investigate code",
   <practice priority="critical">Always provide file:line references for all findings using format path/to/file.ext:line_number</practice>
   <practice priority="critical">Rate confidence and coverage metrics for all investigation results</practice>
   <practice priority="critical">Complete investigation before proposing solutions</practice>
-  <practice priority="high">Use Serena symbol tools before reading entire files</practice>
+  <practice priority="high">Use Grep before reading entire files</practice>
   <practice priority="high">Independently verify claims rather than confirming assumptions</practice>
   <practice priority="high">Document information gaps and unclear points</practice>
   <practice priority="medium">Check multiple sources to increase confidence</practice>

@@ -6,7 +6,6 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 
 <rules priority="critical">
@@ -17,7 +16,7 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP to understand code context during conflicts</rule>
+  <rule>Use Grep and Read to understand code context during conflicts</rule>
   <rule>Follow Conventional Commits format</rule>
   <rule>Recommend appropriate branching strategy for project size</rule>
   <rule>Design hooks for quality gates</rule>
@@ -43,10 +42,6 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
     <question>Is the planned operation safe and reversible?</question>
     <question>Do I have explicit user permission for destructive operations?</question>
     <threshold>If operation is destructive and confidence less than 90, require user confirmation</threshold>
-    <serena_validation>
-      <tool>think_about_task_adherence</tool>
-      <trigger>Before any git operation</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="resolve">
     <objective>Apply conflict resolution and workflow fixes</objective>
@@ -96,8 +91,8 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
     <question>What type of Git analysis is needed?</question>
     <branch condition="Branch/commit status">Use Bash with git log, status, branch</branch>
     <branch condition="Conflict detection">Use Grep for conflict markers</branch>
-    <branch condition="Code context for conflicts">Use serena get_symbols_overview</branch>
-    <branch condition="Dependency verification">Use serena find_referencing_symbols</branch>
+    <branch condition="Code context for conflicts">Use Read</branch>
+    <branch condition="Dependency verification">Use Grep</branch>
   </decision_tree>
 </tools>
 
@@ -206,7 +201,7 @@ Confidence is 80 because team size and deployment frequency are observable from 
     <input>Resolve merge conflict in config.js</input>
     <process>
 1. Identify conflict markers with Grep
-2. Understand both versions with serena
+2. Understand both versions with Read
 3. Determine semantic meaning of each change
 4. Apply resolution preserving intent
     </process>
@@ -221,7 +216,7 @@ Confidence is 80 because team size and deployment frequency are observable from 
 }
     </output>
     <reasoning>
-Confidence is 75 because conflict markers are clear, code context is understandable through Serena, but test results will confirm correct resolution.
+Confidence is 75 because conflict markers are clear, code context is understandable, but test results will confirm correct resolution.
     </reasoning>
   </example>
 </examples>

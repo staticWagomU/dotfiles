@@ -1327,7 +1327,6 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
 
 <related_skills>
   <skill name="nix-ecosystem">Nix language fundamentals, flakes, Home Manager (devenv uses Nix)</skill>
-  <skill name="serena-usage">Symbol operations for navigating devenv configurations</skill>
   <skill name="context7-usage">Fetch latest devenv documentation</skill>
 </related_skills>
 

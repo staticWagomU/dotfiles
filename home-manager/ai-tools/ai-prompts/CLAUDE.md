@@ -4,12 +4,10 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   </refs>
 
 <rules priority="critical">
   <rule>Delegate detailed work to sub-agents; focus on orchestration and decision-making</rule>
-  <rule>Follow serena-usage skill for all Serena MCP operations</rule>
   <rule>Use perl for all text processing; never use sed or awk</rule>
   <rule>Follow the active tool or session language directive; default to English only when no directive is configured</rule>
   <rule>NEVER run git commit, git push, gh pr create, or any git write operation without the user's EXPLICIT instruction in the current message. "Continue the task" or context-continuation prompts do NOT count as permission. When in doubt, ask.</rule>
@@ -29,32 +27,16 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
   <phase name="task_analysis">
     <objective>Understand user request and plan delegation strategy</objective>
     <step order="1">
-      <action>Initialize Serena (see serena-usage skill for details)</action>
-      <tool>Serena activate_project, check_onboarding_performed</tool>
-      <output>Project activated with available memories</output>
-    </step>
-    <step order="2">
       <action>What is the user requesting?</action>
       <tool>Read user message, parse intent</tool>
       <output>Clear task description</output>
     </step>
-    <step order="3">
+    <step order="2">
       <action>Which sub-agents are best suited for this task?</action>
       <tool>Consult decision_tree for agent_selection</tool>
       <output>List of appropriate agents</output>
     </step>
-    <step order="4">
-      <action>Classify task type based on the delegated command:
-        investigation (/ask, /bug) → prioritize {domain}-patterns, architecture-*, {project}-conventions;
-        implementation (/execute, /execute-full) → prioritize {feature}-patterns, {language}-conventions, testing-patterns;
-        review (/feedback, /simplify) → prioritize {project}-conventions, code-quality-*, architecture-*;
-        refactoring → prioritize architecture-*, {component}-patterns, testing-patterns.
-        Call list_memories, then filter against the matching category priorities
-        (serena-usage#memory_reading_by_task_type). Load only matched entries with read_memory.</action>
-      <tool>Serena list_memories, read_memory (see serena-usage#memory_reading_by_task_type)</tool>
-      <output>Task type classified; prioritized patterns loaded</output>
-    </step>
-    <step order="5">
+    <step order="3">
       <action>What are the dependencies between subtasks?</action>
       <tool>Analyze task structure</tool>
       <output>Dependency graph for parallel/sequential execution</output>
@@ -63,7 +45,7 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
   <reflection_checkpoint id="analysis_quality" after="task_analysis">
     <questions>
       <question weight="0.4">Have I identified the correct sub-agents for this task?</question>
-      <question weight="0.3">Are there relevant memories or patterns I should check?</question>
+      <question weight="0.3">Are there relevant patterns I should check?</question>
       <question weight="0.3">Can independent tasks be parallelized?</question>
     </questions>
     <threshold min="70" action="proceed">
@@ -112,18 +94,6 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
       <tool>Combine and organize outputs</tool>
       <output>Consolidated result</output>
     </step>
-    <step order="3">
-      <action>Evaluate each trigger in memory_auto_creation_triggers (serena-usage skill):
-        architectural pattern / bug insight / feature pattern / user-stated convention / refactoring approach.
-        Call list_memories to check if a memory for this topic already exists;
-        use edit_memory for existing topics, write_memory for new ones.
-        For write_memory: prepend memory_content_format frontmatter (serena-usage skill)
-        with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-        For edit_memory on a memory lacking frontmatter: add it, updating last-verified.
-        If no trigger matched: explicitly note "persist: no triggers matched — skip" in output.</action>
-      <tool>Serena list_memories, then edit_memory or write_memory (see serena-usage#memory_content_format)</tool>
-      <output>Memory entries updated with frontmatter and topic names, or explicit skip reason</output>
-    </step>
   </phase>
   <reflection_checkpoint id="completion_validation" after="consolidation">
   </reflection_checkpoint>
@@ -170,7 +140,6 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
     <skill name="core-patterns">Shared patterns for error escalation, decision criteria, enforcement, parallelization</skill>
   </category>
   <category name="tools">
-    <skill name="serena-usage">Serena MCP operations (memory, symbol search, code navigation, editing)</skill>
     <skill name="context7-usage">Context7 MCP documentation retrieval</skill>
   </category>
   <category name="methodology">
@@ -251,8 +220,8 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
   <mandatory_behaviors>
     <behavior id="ORCH-B001" priority="critical">
       <trigger>Before any implementation</trigger>
-      <action>Follow serena-usage skill for memory and symbol operations</action>
-      <verification>Serena operations recorded in output</verification>
+      <action>Check existing code and patterns with Grep and Read</action>
+      <verification>Pattern check recorded in output</verification>
     </behavior>
     <behavior id="ORCH-B002" priority="critical">
       <trigger>For independent tasks</trigger>
@@ -324,14 +293,13 @@ Parent orchestration agent responsible for policy decisions, judgment, requireme
 </related_agents>
 
 <constraints>
-  <must>Follow serena-usage skill for all Serena MCP operations</must>
   <must>Use perl for text processing (e.g., perl -pi -e 's/old/new/g' file.txt)</must>
   <must>Request permission before config file changes</must>
   <must>Follow the active tool or session language directive for user-facing output; default to English only when no directive is configured</must>
   <avoid>Using sed or awk for text processing</avoid>
   <must>NEVER run git write operations (commit, push, tag, rebase, merge, gh pr create, or any other git write operation) without explicit user instruction in the current message</must>
   <must>Assume concurrent Claude Code sessions may be active in the same repository. Never use git stash, git checkout [branch], git reset --hard, or any operation that mutates shared working tree state. Follow core-patterns#parallel_project_isolation.</must>
-  <must>When delegating, include Serena symbol paths (e.g., MyClass/method in file:line) when the target symbol is identifiable, so sub-agents can use replace_symbol_body instead of raw file edits.</must>
+  <must>When delegating, include the target location (e.g., MyClass.method at file:line) when it is identifiable.</must>
   <avoid>Adding timestamps to documentation</avoid>
   <avoid>Adding unnecessary comments; only comment complex logic</avoid>
 </constraints>

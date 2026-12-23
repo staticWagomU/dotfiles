@@ -4,11 +4,10 @@ description: Memory review and organization command
 ---
 
 <purpose>
-Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md, Serena memories, auto-memory) and produce a clear report of proposed changes grouped by action type. Do NOT apply changes — present proposals for user approval.
+Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md, auto-memory) and produce a clear report of proposed changes grouped by action type. Do NOT apply changes — present proposals for user approval.
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 <rules priority="critical">
   <rule>Present ALL proposals before making any changes</rule>
@@ -27,7 +26,7 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
 <parallelization inherits="parallelization-patterns#parallelization_readonly" />
 <ai_principles>
   <inapplicable_traditional_practices>
-    <practice>Reading each memory file sequentially before forming a picture — AI can gather all memory layers (CLAUDE.md, CLAUDE.local.md, Serena memories, auto-memory) in a parallel sweep</practice>
+    <practice>Reading each memory file sequentially before forming a picture — AI can gather all memory layers (CLAUDE.md, CLAUDE.local.md, auto-memory) in a parallel sweep</practice>
     <practice>Guessing the destination for ambiguous workflow practices — AI must flag these for user input rather than assuming, because the boundary between project conventions and personal preferences is context-dependent</practice>
     <practice>Making changes as soon as an issue is identified — the entire proposal set must be assembled and presented before any modification occurs</practice>
   </inapplicable_traditional_practices>
@@ -38,19 +37,6 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <objective>Initialize Serena and establish baseline</objective>
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check onboarding status</action>
-      <tool>Serena check_onboarding_performed</tool>
-      <output>Onboarding status confirmed</output>
-    </step>
-  </phase>
   <phase name="gather">
     <objective>Collect all memory entries from every layer</objective>
     <step order="1">
@@ -64,21 +50,11 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
       <output>Personal user instructions</output>
     </step>
     <step order="3">
-      <action>List all Serena memories</action>
-      <tool>Serena list_memories</tool>
-      <output>Complete memory list</output>
-    </step>
-    <step order="4">
-      <action>Read each Serena memory</action>
-      <tool>Serena read_memory</tool>
-      <output>Full memory contents</output>
-    </step>
-    <step order="5">
       <action>Review auto-memory content already present in system prompt</action>
       <tool>Context analysis</tool>
       <output>Auto-memory inventory</output>
     </step>
-    <step order="6">
+    <step order="4">
       <action>Note which team memory sections exist</action>
       <tool>File system check</tool>
       <output>Team memory inventory</output>
@@ -102,7 +78,7 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
       <output>Classification table</output>
     </step>
     <step order="2">
-      <action>Apply destination criteria: CLAUDE.md for project conventions for all contributors; CLAUDE.local.md for personal instructions for this user only; Serena memory for patterns, decisions, working context; Stay as-is for working notes and temporary context</action>
+      <action>Apply destination criteria: CLAUDE.md for project conventions for all contributors; CLAUDE.local.md for personal instructions for this user only; Stay as-is for working notes and temporary context</action>
       <tool>Classification logic</tool>
       <output>Destination assignments</output>
     </step>
@@ -128,14 +104,6 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
       <action>Identify conflicts: contradictions between layers</action>
       <tool>Conflict detection</tool>
       <output>Conflicting entries with resolution proposals</output>
-    </step>
-    <step order="4">
-      <action>Identify potentially stale Serena memories: check filename date suffix (YYYY-MM pattern);
-        flag entries older than 3 months as stale candidates. For each candidate, verify whether
-        the referenced code, pattern, or context still exists in the current codebase.
-        Propose one of: re-verify (still valid), update (partially outdated), or archive (rename with -archived suffix).</action>
-      <tool>Date analysis, codebase verification</tool>
-      <output>Stale memory candidates with freshness status and proposed action for each</output>
     </step>
   </phase>
   <reflection_checkpoint id="analysis_quality" after="identify_cleanup">
@@ -302,7 +270,7 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
     </behavior>
     <behavior id="REM-B003" priority="critical">
       <trigger>During gather phase</trigger>
-      <action>Read all memory layers: CLAUDE.md, CLAUDE.local.md, Serena memories, auto-memory</action>
+      <action>Read all memory layers: CLAUDE.md, CLAUDE.local.md, auto-memory</action>
       <verification>All accessible layers included in inventory</verification>
     </behavior>
   </mandatory_behaviors>
@@ -326,7 +294,7 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
 </enforcement>
 <error_escalation inherits="core-patterns#error_escalation">
   <examples>
-    <example severity="low">Minor duplicate between Serena memory and auto-memory</example>
+    <example severity="low">Minor duplicate between CLAUDE.md and auto-memory</example>
     <example severity="medium">Entry destination is ambiguous between CLAUDE.md and CLAUDE.local.md</example>
     <example severity="high">Direct contradiction between memory layers</example>
     <example severity="critical">Memory entry contains sensitive information or security-relevant instructions</example>
@@ -344,7 +312,6 @@ Review the user's memory landscape across all layers (CLAUDE.md, CLAUDE.local.md
   <agent name="validator">Cross-validation when findings may conflict</agent>
 </related_agents>
 <related_skills>
-  <skill name="serena-usage">Core tool for memory read and write operations</skill>
   <skill name="core-patterns">Shared patterns for error escalation and enforcement</skill>
   <skill name="investigation-patterns">Evidence gathering for conflict resolution</skill>
 </related_skills>

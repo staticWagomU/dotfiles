@@ -8,7 +8,6 @@ Analyze the current session to extract a repeatable process, interview the user 
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 <rules priority="critical">
   <rule>Use AskUserQuestion tool for ALL interview rounds; never use plain text for questions</rule>
@@ -36,24 +35,6 @@ Analyze the current session to extract a repeatable process, interview the user 
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <objective>Initialize Serena and check existing patterns</objective>
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant skill patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Available memory list</output>
-    </step>
-    <step order="3">
-      <action>Load applicable memories with read_memory</action>
-      <tool>Serena read_memory</tool>
-      <output>Relevant patterns loaded</output>
-    </step>
-  </phase>
   <phase name="analyze_session">
     <objective>Identify the repeatable process from the current session</objective>
     <step order="1">
@@ -334,7 +315,6 @@ Analyze the current session to extract a repeatable process, interview the user 
 </related_agents>
 <related_skills>
   <skill name="core-patterns">Shared enforcement and decision patterns</skill>
-  <skill name="serena-usage">Memory operations for storing skill metadata</skill>
 </related_skills>
 <constraints>
   <must>Analyze session before asking questions</must>

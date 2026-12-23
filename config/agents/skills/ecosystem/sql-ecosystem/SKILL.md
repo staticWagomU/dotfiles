@@ -1645,7 +1645,6 @@ ORDER BY total_spent DESC LIMIT 100;
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Navigate database schema and find query patterns</skill>
   <skill name="context7-usage">Fetch PostgreSQL, MySQL, SQLite documentation</skill>
   <skill name="investigation-patterns">Debug query performance issues</skill>
 </related_skills>

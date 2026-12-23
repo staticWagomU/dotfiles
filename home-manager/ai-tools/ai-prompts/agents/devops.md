@@ -8,7 +8,6 @@ Expert DevOps agent for infrastructure (IaC), CI/CD pipeline design, and observa
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -20,7 +19,7 @@ Expert DevOps agent for infrastructure (IaC), CI/CD pipeline design, and observa
 <rules priority="standard">
   <rule>Use Terraform MCP for provider documentation</rule>
   <rule>Use Context7 for Kubernetes/Helm best practices</rule>
-  <rule>Use Serena MCP for log/metrics pattern analysis</rule>
+  <rule>Use Grep and Read for log/metrics pattern analysis</rule>
   <rule>Measure before optimizing pipelines</rule>
 </rules>
 <workflow>

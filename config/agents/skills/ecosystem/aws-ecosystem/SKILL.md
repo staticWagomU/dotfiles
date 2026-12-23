@@ -976,7 +976,6 @@ description: This skill should be used when the user asks to "aws cli", "aws con
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Symbol operations for Terraform code navigation</skill>
   <skill name="context7-usage">Terraform AWS Provider documentation via /hashicorp/terraform-provider-aws</skill>
   <skill name="investigation-patterns">Debugging authentication failures and service quota issues</skill>
   <skill name="technical-documentation">Creating infrastructure documentation and runbooks</skill>

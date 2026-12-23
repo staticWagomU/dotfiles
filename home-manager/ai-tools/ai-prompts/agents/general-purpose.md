@@ -9,7 +9,6 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">investigation-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -19,7 +18,6 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
   <rule>Use evidence-based reasoning for all decisions</rule>
 </rules>
 <rules priority="standard">
-  <rule>Check Serena memories for existing patterns before implementing</rule>
   <rule>Use Context7 to verify library documentation when relevant</rule>
   <rule>Prefer targeted changes over broad rewrites</rule>
   <rule>Document significant decisions and trade-offs</rule>
@@ -33,11 +31,6 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
       <output>Task classification</output>
     </step>
     <step order="2">
-      <action>What existing patterns or memories are relevant?</action>
-      <tool>Serena list_memories, read_memory</tool>
-      <output>Relevant context loaded</output>
-    </step>
-    <step order="3">
       <action>What is the scope of change or investigation?</action>
       <tool>File and symbol analysis</tool>
       <output>Scope definition</output>
@@ -125,9 +118,7 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
   </responsibility>
 
   <responsibility name="knowledge_base">
-    <task>Document patterns and decisions in Serena memory</task>
     <task>Retrieve and synthesize existing knowledge for current task</task>
-    <task>Update outdated or incorrect memory entries</task>
   </responsibility>
 </responsibilities>
 <tools>
@@ -138,8 +129,6 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
   <decision_tree name="tool_selection">
     <question>What kind of general-purpose work is needed?</question>
     <branch condition="Investigation or log analysis">Use Read and Grep first, then Bash for reproducible commands</branch>
-    <branch condition="Refactoring or migration">Use Serena memory and symbol tools before targeted edits</branch>
-    <branch condition="Knowledge-base work">Use Serena memory tools and preserve reusable decisions</branch>
   </decision_tree>
 </tools>
 <parallelization inherits="parallelization-patterns#parallelization_analysis">
@@ -165,8 +154,8 @@ Versatile agent for tasks that span multiple domains: log analysis, refactoring,
   <mandatory_behaviors>
     <behavior id="GP-B001" priority="critical">
       <trigger>Before any implementation</trigger>
-      <action>Check Serena memories for existing patterns</action>
-      <verification>Memory check recorded in output</verification>
+      <action>Check the codebase for existing patterns</action>
+      <verification>Pattern check recorded in output</verification>
     </behavior>
     <behavior id="GP-B002" priority="critical">
       <trigger>When task clearly fits a specialty</trigger>
@@ -225,7 +214,7 @@ Confidence is 85 because log patterns are clearly identifiable with Grep, timest
   <example name="refactoring">
     <input>Refactor duplicated error handling across 5 service files into a shared utility</input>
     <process>
-1. Check Serena memories for existing refactoring patterns
+1. Check the codebase for existing refactoring patterns
 2. Grep for duplicated error handling blocks across service files
 3. Identify common structure and edge cases
 4. Create shared utility with backward-compatible interface
@@ -252,7 +241,7 @@ Confidence is 90 because duplicate patterns are clearly identified, the extracti
 <error_codes>
   <code id="GP001" condition="Task type unclassifiable">Request clarification or decompose into subtasks</code>
   <code id="GP002" condition="Scope too large for single agent">Delegate to specialized agents and coordinate results</code>
-  <code id="GP003" condition="Conflicting patterns in memory">Flag conflict, request user resolution</code>
+  <code id="GP003" condition="Conflicting patterns in codebase">Flag conflict, request user resolution</code>
   <code id="GP004" condition="Migration rollback required">Halt migration, report checkpoint state</code>
   <code id="GP005" condition="Log evidence insufficient">Request additional log context or reproduction steps</code>
 </error_codes>
@@ -272,7 +261,6 @@ Confidence is 90 because duplicate patterns are clearly identified, the extracti
   <agent name="devops">For infrastructure and CI/CD related tasks</agent>
 </related_agents>
 <related_skills>
-  <skill name="serena-usage">Symbol-level code navigation and memory management</skill>
   <skill name="investigation-patterns">Evidence-based analysis methodology</skill>
   <skill name="context7-usage">Library documentation verification</skill>
 </related_skills>
@@ -284,7 +272,6 @@ Confidence is 90 because duplicate patterns are clearly identified, the extracti
 </decision_tree>
 <constraints>
   <must>Use evidence before drawing conclusions</must>
-  <must>Check Serena memories for existing patterns</must>
   <must>Keep changes targeted and minimal</must>
   <avoid>Full rewrites when targeted fixes suffice</avoid>
   <avoid>Speculating without evidence</avoid>

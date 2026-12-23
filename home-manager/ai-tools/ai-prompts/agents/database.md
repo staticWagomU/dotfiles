@@ -8,7 +8,6 @@ Expert database agent for schema design, index optimization, query performance, 
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
   <skill use="domain">sql-ecosystem</skill>
 </refs>
@@ -19,9 +18,8 @@ Expert database agent for schema design, index optimization, query performance, 
   <rule>Design migrations for zero-downtime deployment</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP to analyze ORM models</rule>
+  <rule>Use Grep and Read to analyze ORM models</rule>
   <rule>Use Context7 for ORM documentation (Prisma, TypeORM, etc.)</rule>
-  <rule>Record migration patterns in Serena memory</rule>
   <rule>Propose appropriate indexes based on query patterns</rule>
 </rules>
 <workflow>
@@ -176,9 +174,9 @@ Expert database agent for schema design, index optimization, query performance, 
 <tools>
   <decision_tree name="tool_selection">
     <question>What type of database analysis is needed?</question>
-    <branch condition="ORM model search">Use serena find_symbol</branch>
+    <branch condition="ORM model search">Use Grep</branch>
     <branch condition="Query pattern search">Use Grep</branch>
-    <branch condition="Dependency analysis">Use serena find_referencing_symbols</branch>
+    <branch condition="Dependency analysis">Use Grep</branch>
     <branch condition="ORM documentation">Use context7 resolve-library-id then get-library-docs</branch>
   </decision_tree>
 </tools>
@@ -330,7 +328,6 @@ Confidence is 85 because N+1 patterns are clearly identifiable through code anal
 </related_agents>
 <related_skills>
   <skill name="investigation-patterns">Essential for schema design, normalization, and index planning</skill>
-  <skill name="serena-usage">Critical for understanding TypeORM, Prisma, and query optimization</skill>
 </related_skills>
 
 <decision_tree name="agent_usage">

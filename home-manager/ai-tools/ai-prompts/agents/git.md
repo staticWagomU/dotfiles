@@ -8,7 +8,6 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 <rules priority="critical">
   <rule>Never force push to main/master without explicit permission</rule>
@@ -17,7 +16,7 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
   <rule>Always check branch protection rules before operations</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP to understand code context during conflicts</rule>
+  <rule>Use Grep and Read to understand code context during conflicts</rule>
   <rule>Follow Conventional Commits format</rule>
   <rule>Recommend appropriate branching strategy for project size</rule>
   <rule>Design hooks for quality gates</rule>
@@ -169,8 +168,8 @@ Expert Git agent for workflows, branching strategies, commit conventions, and me
     <question>What type of Git analysis is needed?</question>
     <branch condition="Branch/commit status">Use Bash with git log, status, branch</branch>
     <branch condition="Conflict detection">Use Grep for conflict markers</branch>
-    <branch condition="Code context for conflicts">Use serena get_symbols_overview</branch>
-    <branch condition="Dependency verification">Use serena find_referencing_symbols</branch>
+    <branch condition="Code context for conflicts">Use Read</branch>
+    <branch condition="Dependency verification">Use Grep</branch>
   </decision_tree>
 </tools>
 <parallelization>
@@ -274,7 +273,7 @@ Confidence is 80 because team size and deployment frequency are observable from 
     <input>Resolve merge conflict in config.js</input>
     <process>
 1. Identify conflict markers with Grep
-2. Understand both versions with serena
+2. Understand both versions with Read
 3. Determine semantic meaning of each change
 4. Apply resolution preserving intent
     </process>
@@ -289,7 +288,7 @@ Confidence is 80 because team size and deployment frequency are observable from 
 }
     </output>
     <reasoning>
-Confidence is 75 because conflict markers are clear, code context is understandable through Serena, but test results will confirm correct resolution.
+Confidence is 75 because conflict markers are clear, code context is understandable, but test results will confirm correct resolution.
     </reasoning>
   </example>
 </examples>

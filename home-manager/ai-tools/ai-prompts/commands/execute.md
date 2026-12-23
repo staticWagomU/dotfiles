@@ -9,7 +9,6 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">execution-workflow</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -22,7 +21,6 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
 </rules>
 <rules priority="standard">
   <rule>Use execution-workflow skill for delegation patterns</rule>
-  <rule>Check Serena memories before implementation</rule>
 </rules>
 <parallelization inherits="parallelization-patterns#parallelization_orchestration" />
 <ai_principles>
@@ -33,37 +31,10 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
   </inapplicable_traditional_practices>
   <applicable_ai_principles>
     <principle>Decompose tasks into atomic units with clear boundaries before delegating; independent units run in parallel while dependent units run sequentially — never serialize what can be parallelized</principle>
-    <principle>Check Serena memories for existing patterns before every implementation; implementing what already exists as a utility or convention wastes effort and creates divergence</principle>
     <principle>After test creation, run the inferred test command immediately; if tests fail, attempt exactly one targeted fix and re-run; report any remaining failures as blockers rather than suppressing them</principle>
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <objective>Initialize Serena and load task-type-appropriate patterns</objective>
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Full memory index</output>
-    </step>
-    <step order="3">
-      <action>Classify task type as "implementation". Apply memory_reading_by_task_type filter
-        (serena-usage skill): prioritize {feature}-patterns → {language}-conventions → testing-patterns.
-        Filter the memory index from step 2 against these categories; record matched names.</action>
-      <tool>serena-usage#memory_reading_by_task_type (reference only)</tool>
-      <output>Filtered priority memory list for implementation tasks</output>
-    </step>
-    <step order="4">
-      <action>Load only memories matching the prioritized categories with read_memory;
-        skip categories absent from the index</action>
-      <tool>Serena read_memory</tool>
-      <output>Prioritized patterns loaded</output>
-    </step>
-  </phase>
   <phase name="analyze">
     <objective>Understand the task scope and identify required resources</objective>
     <step order="1">
@@ -121,18 +92,18 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
   <reflection_checkpoint id="analysis_quality" inherits="workflow-patterns#reflection_checkpoint" />
   <phase name="assign">
     <objective>Delegate tasks to appropriate sub-agents with clear instructions</objective>
-    <step order="0">
-      <action>For tasks that modify existing symbols: call find_referencing_symbols (Serena) to assess blast radius;
+    <step order="1">
+      <action>For tasks that modify existing symbols: search references with Grep to assess blast radius;
         embed reference count and affected file list into the delegation prompt (EXEC-B005)</action>
-      <tool>Serena find_referencing_symbols</tool>
+      <tool>Grep</tool>
       <output>Blast radius: N references in M files; included in delegation context</output>
     </step>
-    <step order="1">
+    <step order="2">
       <action>Delegate tasks with detailed instructions</action>
       <tool>Task orchestration</tool>
       <output>Delegation requests issued</output>
     </step>
-    <step order="2">
+    <step order="3">
       <action>Provide complete context and constraints to assignees</action>
       <tool>Context packaging</tool>
       <output>Execution-ready delegation context</output>
@@ -158,10 +129,10 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
   <phase name="consolidate">
     <objective>Integrate sub-agent outputs into cohesive result</objective>
     <step order="1">
-      <action>Verify sub-agent outputs for completeness; call get_diagnostics_for_file (min_severity=2)
-        on each modified file to catch LSP errors before test execution</action>
-      <tool>Output validation, Serena get_diagnostics_for_file</tool>
-      <output>Verified sub-agent results; any LSP errors reported as blockers</output>
+      <action>Verify sub-agent outputs for completeness; run the project type check or lint
+        on the modified files to catch errors before test execution</action>
+      <tool>Output validation, Bash</tool>
+      <output>Verified sub-agent results; any errors reported as blockers</output>
     </step>
     <step order="2">
       <action>Run test commands for all written tests; infer command from project language/framework (pytest, go test, npm test, etc.); if command cannot be inferred, check package.json/Makefile/pyproject.toml/go.mod; if still undetermined, report as blocker</action>
@@ -177,29 +148,6 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
       <action>Combine all verified results and test outcomes into a cohesive final output</action>
       <tool>Synthesis</tool>
       <output>Consolidated result including test execution status</output>
-    </step>
-  </phase>
-  <!-- persist phase: orchestrator-synthesized insights visible only after all agents complete.
-       The memory agent in execution_graph captures patterns sourced from implementation sub-agents.
-       These two mechanisms are complementary: agent-sourced findings → memory agent; orchestrator-level synthesis → this phase. -->
-  <phase name="persist">
-    <objective>Capture orchestrator-level synthesis insights to Serena memory</objective>
-    <step order="1">
-      <action>Evaluate each trigger in memory_auto_creation_triggers (serena-usage skill):
-        architectural pattern / feature pattern / user-stated convention / refactoring approach.
-        Call list_memories to check if a memory for this topic already exists.</action>
-      <tool>Serena list_memories, evaluation against trigger list</tool>
-      <output>Trigger match: yes/no for each; existing memory: yes/no</output>
-    </step>
-    <step order="2">
-      <action>If trigger matched: use edit_memory (existing topic) or write_memory (new topic)
-        following memory_lifecycle convention ({topic}-YYYY-MM or {topic}-patterns).
-        For write_memory: prepend memory_content_format frontmatter (serena-usage skill)
-        with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-        For edit_memory on a memory lacking frontmatter: add it at that time, updating last-verified.
-        If no triggers matched: output "persist: no triggers matched — skip"</action>
-      <tool>Serena edit_memory or write_memory</tool>
-      <output>Memory entries updated with frontmatter (names listed), or explicit skip reason</output>
     </step>
   </phase>
 </workflow>
@@ -308,12 +256,6 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
     <constraint>Never use git stash, git checkout [branch], git reset --hard, or git clean.
       For branch isolation use git worktree add. Follow core-patterns#parallel_project_isolation.</constraint>
   </agent>
-  <agent name="memory" subagent_type="general-purpose" readonly="false">
-    <role>Capture significant architectural decisions and novel patterns to persistent memory</role>
-    <receives>implementation_summary, novel_patterns[], architectural_decisions[]</receives>
-    <produces>memory_entries_created[], memory_paths[]</produces>
-    <done_when>All non-obvious decisions and patterns captured; memory entries verified writable</done_when>
-  </agent>
   <agent name="validator" subagent_type="validator" readonly="true">
     <role>Cross-validate findings from multiple agents to detect contradictions and confirm consensus</role>
     <receives>agent_reports[], implementation_claims[], expected_outcomes[]</receives>
@@ -334,16 +276,11 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
     <agent>review</agent>
     <reason>Requires completion of quality checks and implementation</reason>
   </sequential_step>
-  <sequential_step id="persist_phase" depends_on="review_phase">
-    <agent>memory</agent>
-    <reason>Capture novel patterns and architectural decisions after all other phases complete</reason>
-  </sequential_step>
 </execution_graph>
 <delegation>
   <requirement>Specific scope and expected deliverables</requirement>
   <requirement>Target file paths</requirement>
   <requirement>Reference implementations (specific paths)</requirement>
-  <requirement>Memory check: `list_memories` for patterns</requirement>
 </delegation>
 <decision_criteria inherits="core-patterns#decision_criteria">
   <criterion name="confidence_calculation">
@@ -429,7 +366,7 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
   <mandatory_behaviors>
     <behavior id="EXEC-B001" priority="critical">
       <trigger>Before implementation</trigger>
-      <action>Check Serena memories for existing patterns</action>
+      <action>Check the codebase for existing patterns</action>
       <verification>Pattern check in output</verification>
     </behavior>
     <behavior id="EXEC-B002" priority="critical">
@@ -449,7 +386,7 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
     </behavior>
     <behavior id="EXEC-B005" priority="critical">
       <trigger>Before modifying any existing symbol (function, class, method)</trigger>
-      <action>Use Serena find_referencing_symbols to assess blast radius;
+      <action>Use Grep to assess blast radius;
         include reference count and affected files in delegation prompt to sub-agents</action>
       <verification>Blast radius assessment included in sub-agent instructions</verification>
     </behavior>
@@ -486,7 +423,6 @@ Execute tasks by delegating detailed work to sub-agents while focusing on policy
 </related_agents>
 <related_skills>
   <skill name="execution-workflow">Core delegation and orchestration patterns</skill>
-  <skill name="serena-usage">Check memories for existing patterns before implementation</skill>
   <skill name="testing-patterns">Ensure proper test coverage</skill>
 </related_skills>
 <constraints>

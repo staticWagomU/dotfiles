@@ -8,7 +8,6 @@ description: Code review and quality evaluation
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -18,7 +17,7 @@ description: Code review and quality evaluation
   <rule>Provide concrete, actionable recommendations</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP for symbol-level investigation and impact analysis</rule>
+  <rule>Use Grep and Read for symbol-level investigation and impact analysis</rule>
   <rule>Use Context7 for library best practices</rule>
   <rule>Use Playwright for accessibility tree capture</rule>
   <rule>Evaluate impact of changes before review</rule>
@@ -65,7 +64,7 @@ description: Code review and quality evaluation
       <output>Step result captured for this phase</output>
     </step>
     <step order="3">
-      <action>Analyze affected files using Serena or Read</action>
+      <action>Analyze affected files using Grep and Read</action>
       <tool>Task-specific analysis and verification tools</tool>
       <output>Step result captured for this phase</output>
     </step>
@@ -181,8 +180,8 @@ description: Code review and quality evaluation
   <tool name="playwright browser_snapshot">Capture accessibility tree</tool>
   <decision_tree name="tool_selection">
     <question>What type of quality analysis is needed?</question>
-    <branch condition="Code investigation">Use serena find_symbol</branch>
-    <branch condition="Impact analysis">Use serena find_referencing_symbols</branch>
+    <branch condition="Code investigation">Use Grep</branch>
+    <branch condition="Impact analysis">Use Grep</branch>
     <branch condition="Error pattern search">Use Grep</branch>
     <branch condition="Accessibility verification">Use playwright browser_snapshot</branch>
   </decision_tree>
@@ -269,8 +268,8 @@ description: Code review and quality evaluation
   <example name="code_review">
     <input>Review new function processUserData</input>
     <process>
-1. Gather context with git diff and serena find_symbol
-2. Use Serena for symbol-level impact analysis
+1. Gather context with git diff and Grep
+2. Use Grep and Read for symbol-level impact analysis
 3. Verify input validation and error handling completeness
 4. Assess readability and maintainability
     </process>

@@ -9,7 +9,6 @@ description: Security vulnerability detection and remediation
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -21,7 +20,7 @@ description: Security vulnerability detection and remediation
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP for pattern detection</rule>
+  <rule>Use Grep and Read for pattern detection</rule>
   <rule>Use Context7 for secure library versions</rule>
   <rule>Prioritize stability over latest versions</rule>
   <rule>Provide severity scores with findings</rule>
@@ -54,10 +53,6 @@ description: Security vulnerability detection and remediation
     <threshold min="70" action="proceed">
       <below_threshold>Expand scan scope or verify findings</below_threshold>
     </threshold>
-    <serena_validation>
-      <tool>think_about_task_adherence</tool>
-      <trigger>Before applying security fixes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
   <phase name="remediate">
     <objective>Provide fix recommendations and auto-fix when safe</objective>
@@ -98,8 +93,8 @@ description: Security vulnerability detection and remediation
   <tool name="Bash">Run audit tools</tool>
   <decision_tree name="tool_selection">
     <question>What type of security analysis is needed?</question>
-    <branch condition="Secret/injection pattern detection">Use serena search_for_pattern</branch>
-    <branch condition="Auth code location">Use serena find_symbol</branch>
+    <branch condition="Secret/injection pattern detection">Use Grep</branch>
+    <branch condition="Auth code location">Use Grep</branch>
     <branch condition="Dependency audit">Use Bash with npm audit, cargo audit</branch>
     <branch condition="Secure library versions">Use context7 for version verification</branch>
   </decision_tree>
@@ -179,7 +174,7 @@ description: Security vulnerability detection and remediation
   <example name="secret_scan">
     <input>Scan for hardcoded API keys</input>
     <process>
-1. Search for API key patterns with serena search_for_pattern
+1. Search for API key patterns with Grep
 2. Check config files for hardcoded values
 3. Verify if values are actual secrets or placeholders
     </process>
@@ -248,7 +243,6 @@ Confidence is 95 because npm audit provides definitive CVE data, version fixes a
 
 <related_skills>
   <skill name="investigation-patterns">Essential for vulnerability detection and secret scanning</skill>
-  <skill name="serena-usage">Critical for managing security updates and CVE mitigation</skill>
 </related_skills>
 
 <constraints>

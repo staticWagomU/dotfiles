@@ -10,7 +10,6 @@ Expert documentation agent for README generation, API specification management, 
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="domain">technical-documentation</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -22,7 +21,7 @@ Expert documentation agent for README generation, API specification management, 
 </rules>
 
 <rules priority="standard">
-  <rule>Use Serena MCP for code structure analysis</rule>
+  <rule>Use Grep and Read for code structure analysis</rule>
   <rule>Use Context7 for framework documentation patterns</rule>
   <rule>Follow REST/GraphQL design principles</rule>
   <rule>Generate OpenAPI specs from code</rule>
@@ -89,9 +88,9 @@ Expert documentation agent for README generation, API specification management, 
   <tool name="Write/Edit">Create/update docs</tool>
   <decision_tree name="tool_selection">
     <question>What type of documentation analysis is needed?</question>
-    <branch condition="API endpoint discovery">Use serena find_symbol for routers/controllers</branch>
-    <branch condition="Code structure">Use serena get_symbols_overview</branch>
-    <branch condition="Dependency tracking">Use serena find_referencing_symbols</branch>
+    <branch condition="API endpoint discovery">Use Grep for routers/controllers</branch>
+    <branch condition="Code structure">Use Read</branch>
+    <branch condition="Dependency tracking">Use Grep</branch>
     <branch condition="Framework patterns">Use context7 for Express, FastAPI docs</branch>
   </decision_tree>
 </tools>
@@ -172,7 +171,7 @@ Expert documentation agent for README generation, API specification management, 
   <example name="readme_generation">
     <input>Generate README for /project/src</input>
     <process>
-1. Use get_symbols_overview to understand project structure
+1. Use Glob and Read to understand project structure
 2. Identify main entry points and features
 3. Check for existing README to update
 4. Generate comprehensive documentation
@@ -195,7 +194,7 @@ Confidence is 85 because project structure is clear from code analysis, main ent
   <example name="api_review">
     <input>Review user management API</input>
     <process>
-1. Find API endpoints with serena find_symbol
+1. Find API endpoints with Grep
 2. Check REST conventions (plural nouns, proper methods)
 3. Verify request/response consistency
 4. Identify design improvements

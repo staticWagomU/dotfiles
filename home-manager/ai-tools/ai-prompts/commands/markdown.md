@@ -9,7 +9,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="domain">technical-documentation</skill>
-  <skill use="tools">serena-usage</skill>
 </refs>
 <rules priority="critical">
   <rule>Retrieve previous command execution results</rule>
@@ -35,43 +34,25 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for documentation patterns</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-    <step order="3">
-      <action>Load applicable memories with read_memory</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
-      <output>Step result recorded for the phase</output>
-    </step>
-
-  </phase>
   <phase name="analyze">
     <step order="1">
       <action>What was the previous command?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>What is the appropriate output file?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Was a specific file path provided?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>What content should be included/excluded?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -84,12 +65,12 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
   <phase name="gather">
     <step order="1">
       <action>Retrieve previous command results</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Collect relevant context</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -98,12 +79,12 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
   <phase name="determine">
     <step order="1">
       <action>Determine output filename based on command type</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Check if user specified file path</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -129,16 +110,11 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 </reflection_checkpoint>
 <agents>
   <agent name="docs" subagent_type="docs" readonly="false">Documentation management</agent>
-  <agent name="memory" subagent_type="general-purpose" readonly="false">Knowledge base recording to Serena memory</agent>
 </agents>
 <execution_graph>
   <sequential_phase id="output" depends_on="none">
     <agent>docs</agent>
     <reason>Creates markdown file first</reason>
-  </sequential_phase>
-  <sequential_phase id="memory_recording" depends_on="output">
-    <agent>memory</agent>
-    <reason>Records to knowledge base after file creation</reason>
   </sequential_phase>
 </execution_graph>
 <decision_criteria inherits="core-patterns#decision_criteria">
@@ -246,7 +222,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 </related_agents>
 <related_skills>
   <skill name="technical-documentation">Formatting and structuring markdown output</skill>
-  <skill name="serena-usage">Recording knowledge to memory when appropriate</skill>
 </related_skills>
 <file_mapping>
   <default_output_dir>project root</default_output_dir>

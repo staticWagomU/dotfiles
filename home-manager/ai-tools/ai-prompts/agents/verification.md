@@ -8,7 +8,6 @@ description: Adversarial verification agent that actively tries to break impleme
 </purpose>
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="methodology">testing-patterns</skill>
 </refs>
 <rules priority="critical">

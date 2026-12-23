@@ -12,29 +12,10 @@ Provide shared workflow phases, agent definitions, and patterns that are common 
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">requirements-definition</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
 <workflow>
-  <phase name="prepare" id="core_prepare">
-    <objective>Initialize Serena and check existing patterns</objective>
-    <step number="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step number="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Available memory list</output>
-    </step>
-    <step number="3">
-      <action>Load applicable memories with read_memory</action>
-      <tool>Serena read_memory</tool>
-      <output>Relevant patterns loaded</output>
-    </step>
-  </phase>
 
   <phase name="analyze" id="core_analyze">
     <objective>Understand the user's request and identify technical constraints</objective>
@@ -98,10 +79,6 @@ Provide shared workflow phases, agent definitions, and patterns that are common 
     <threshold min="70" action="proceed">
       <below_threshold>Expand investigation scope or ask user</below_threshold>
     </threshold>
-    <serena_validation>
-      <tool>think_about_collected_information</tool>
-      <trigger>After investigation phase completes</trigger>
-    </serena_validation>
   </reflection_checkpoint>
 
   <phase name="clarify" id="core_clarify">
@@ -263,7 +240,6 @@ Provide shared workflow phases, agent definitions, and patterns that are common 
 </error_escalation>
 
 <best_practices>
-  <practice priority="critical">Always initialize Serena and check memories before starting requirements definition</practice>
   <practice priority="critical">Investigate existing codebase patterns before documenting any requirements</practice>
   <practice priority="critical">Use AskUserQuestion tool with structured options (2-4 choices) for all user interactions</practice>
   <practice priority="critical">Always include a (Recommended) option when presenting choices</practice>
@@ -288,7 +264,6 @@ Provide shared workflow phases, agent definitions, and patterns that are common 
 <related_skills>
   <skill name="requirements-definition">Core methodology for specification (question scoring, requirement formatting)</skill>
   <skill name="investigation-patterns">Evidence gathering for feasibility assessment</skill>
-  <skill name="serena-usage">Check existing patterns and memories via Serena MCP</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
   <skill name="execution-workflow">Handoff methodology after requirements are defined</skill>
 </related_skills>

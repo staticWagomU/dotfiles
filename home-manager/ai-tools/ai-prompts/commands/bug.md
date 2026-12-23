@@ -10,7 +10,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">investigation-patterns</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -41,32 +40,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Full memory index</output>
-    </step>
-    <step order="3">
-      <action>Classify task type as "investigation". Apply memory_reading_by_task_type filter
-        (serena-usage skill): prioritize {domain}-patterns → architecture-* → {project}-conventions.
-        Filter the memory index from step 2 against these categories; record matched names.</action>
-      <tool>serena-usage#memory_reading_by_task_type (reference only)</tool>
-      <output>Filtered priority memory list for investigation tasks</output>
-    </step>
-    <step order="4">
-      <action>Load only memories matching the prioritized categories with read_memory;
-        skip categories absent from the index</action>
-      <tool>Serena read_memory</tool>
-      <output>Prioritized patterns loaded</output>
-    </step>
-
-  </phase>
   <phase name="analyze">
     <step order="1">
       <observe>Error message text, exception type, and any provided stack trace or logs</observe>
@@ -93,37 +66,37 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <phase name="investigate">
     <step order="1">
       <action>Delegate to quality-assurance agent: analyze stack trace, error patterns</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Delegate to explore agent: find error location and related code paths</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Delegate to general-purpose agent: analyze logs and dependencies</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>Use fact-check skill patterns: verify external documentation references via Context7</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="5">
       <action>Analyze error location details from agent findings</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="6">
       <action>Review dependencies and imports</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="7">
       <action>Check config files and recent changes</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -136,12 +109,12 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <phase name="gather">
     <step order="1">
       <action>Collect runtime info (OS, versions, env vars)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Check resources (disk, memory, network)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -162,40 +135,20 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <phase name="self_evaluate">
     <step order="1">
       <action>Calculate confidence using decision_criteria: root_cause_certainty (50%), evidence_chain (30%), fix_viability (20%)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Identify top 1-2 critical issues if confidence below 80 or evidence gaps detected</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Append self_feedback section to output</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
-  </phase>
-  <phase name="persist">
-    <objective>Capture reusable debugging insights to Serena memory</objective>
-    <step order="1">
-      <action>Evaluate memory_auto_creation_triggers: did this investigation reveal a reusable debugging pattern,
-        an architectural insight, or a recurring bug class?
-        Call list_memories to check if a memory for this topic already exists.</action>
-      <tool>Serena list_memories, evaluation against trigger list</tool>
-      <output>Trigger match: yes/no; existing memory: yes/no</output>
-    </step>
-    <step order="2">
-      <action>If trigger matched: use edit_memory (existing topic) or write_memory (new topic).
-        Note: write_memory is Serena memory only — this does not violate the read-only file constraint.
-        For write_memory: prepend memory_content_format frontmatter (serena-usage skill)
-        with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-        For edit_memory on a memory lacking frontmatter: add it, updating last-verified.
-        If no trigger matched: output "persist: no triggers matched — skip"</action>
-      <tool>Serena edit_memory or write_memory</tool>
-      <output>Memory entry updated with frontmatter (name listed), or explicit skip reason</output>
-    </step>
   </phase>
 </workflow>
 
@@ -368,7 +321,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
 </related_agents>
 <related_skills>
   <skill name="investigation-patterns">Core debugging methodology</skill>
-  <skill name="serena-usage">Navigate error locations efficiently</skill>
   <skill name="testing-patterns">Understand test failures and coverage gaps</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>

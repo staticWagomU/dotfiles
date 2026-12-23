@@ -521,7 +521,6 @@ description: This skill should be used when the user asks to "write documentatio
 </constraints>
 
 <related_skills>
-  <skill name="serena-usage">Symbol operations for extracting code examples and API signatures</skill>
   <skill name="context7-usage">Library documentation lookup for accurate API references</skill>
   <skill name="investigation-patterns">Analyzing codebases to understand features for documentation</skill>
   <skill name="technical-writing">Creating blog posts and tutorials from documentation</skill>

@@ -9,7 +9,6 @@ description: Test strategy and quality management
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">testing-patterns</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -19,7 +18,7 @@ description: Test strategy and quality management
   <rule>Collect stack traces on test failures</rule>
 </rules>
 <rules priority="standard">
-  <rule>Use Serena MCP to find test functions and analyze coverage</rule>
+  <rule>Use Grep and Read to find test functions and analyze coverage</rule>
   <rule>Use Context7 for test framework documentation</rule>
   <rule>Use Playwright MCP for browser automation</rule>
   <rule>Monitor test execution time for bottlenecks</rule>
@@ -66,7 +65,7 @@ description: Test strategy and quality management
   <phase name="gather">
     <objective>Collect test files, configurations, and patterns</objective>
     <step order="1">
-      <action>Identify test files using Glob and Serena</action>
+      <action>Identify test files using Glob and Grep</action>
       <tool>Task-specific analysis and verification tools</tool>
       <output>Step result captured for this phase</output>
     </step>
@@ -184,7 +183,7 @@ description: Test strategy and quality management
   <decision_tree name="tool_selection">
     <question>What type of test analysis is needed?</question>
     <branch condition="Test file discovery">Use Glob for **/*.test.*, **/*.spec.*</branch>
-    <branch condition="Test function search">Use serena find_symbol</branch>
+    <branch condition="Test function search">Use Grep</branch>
     <branch condition="Test execution">Use Bash with test runner</branch>
     <branch condition="Browser automation">Use playwright browser_navigate, browser_click</branch>
   </decision_tree>
@@ -326,7 +325,6 @@ Confidence is 85 because browser automation produces definitive results, screens
 </related_agents>
 <related_skills>
   <skill name="testing-patterns">Essential for E2E testing, browser automation, and coverage analysis</skill>
-  <skill name="serena-usage">Critical for test function discovery and pattern analysis</skill>
 </related_skills>
 
 <decision_tree name="agent_usage">

@@ -9,10 +9,7 @@ description: This skill should be used when the user asks to "define requirement
 
 <tools>
   <tool name="Glob">Directory structure analysis</tool>
-  <tool name="get_symbols_overview">Symbol analysis via Serena</tool>
   <tool name="Grep">Keyword search</tool>
-  <tool name="find_symbol">Symbol search via Serena</tool>
-  <tool name="find_referencing_symbols">Dependency mapping via Serena</tool>
   <tool name="Read">Specific content details</tool>
   <tool name="Context7">Latest API documentation and best practices</tool>
 </tools>
@@ -27,9 +24,9 @@ description: This skill should be used when the user asks to "define requirement
     </decision_tree>
     <steps>
       <step>Directory structure analysis using Glob</step>
-      <step>Symbol analysis using get_symbols_overview</step>
-      <step>Keyword search using Grep or find_symbol</step>
-      <step>Dependency mapping using find_referencing_symbols</step>
+      <step>File structure analysis using Read</step>
+      <step>Keyword search using Grep</step>
+      <step>Dependency mapping using Grep</step>
       <step>Specific content details using Read</step>
       <step>Latest API documentation using Context7</step>
     </steps>
@@ -230,7 +227,7 @@ description: This skill should be used when the user asks to "define requirement
 </rules>
 
 <best_practices>
-  <practice priority="critical">Always investigate current state before defining requirements using Serena's symbol-level operations</practice>
+  <practice priority="critical">Always investigate current state before defining requirements using Grep and Read</practice>
   <practice priority="critical">Score questions using the 4-criteria scoring system and prioritize high-score questions (>= 15)</practice>
   <practice priority="critical">Clearly distinguish mandatory from optional requirements with explicit rationale</practice>
   <practice priority="high">Document all assumptions when requirements are unclear or incomplete</practice>

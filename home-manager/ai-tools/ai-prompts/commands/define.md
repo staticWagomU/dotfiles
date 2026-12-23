@@ -12,7 +12,6 @@ Conduct detailed requirements definition before implementation, clarifying techn
   <skill use="workflow">requirements-definition</skill>
   <skill use="workflow">fact-check</skill>
   <skill use="workflow">define-core</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <scope>
@@ -362,14 +361,6 @@ Conduct detailed requirements definition before implementation, clarifying techn
       <action>Run pre-completion self-check (see completion_conditions)</action>
       <verification>All checklist items answered</verification>
     </behavior>
-    <behavior id="DEF-B004" priority="critical">
-      <trigger>After completing requirements definition</trigger>
-      <action>Evaluate memory_auto_creation_triggers (serena-usage skill); if any trigger matched
-        (architectural decisions discovered, conventions identified, novel patterns found),
-        call list_memories then use edit_memory (existing) or write_memory (new topic).
-        Note: write_memory is Serena memory only — this does not violate the read-only file constraint.</action>
-      <verification>Memory operation recorded in output, or "persist: no triggers matched — skip"</verification>
-    </behavior>
   </mandatory_behaviors>
   <prohibited_behaviors>
     <behavior id="DEF-P001" priority="critical">
@@ -470,7 +461,6 @@ Conduct detailed requirements definition before implementation, clarifying techn
   <skill name="define-core">Shared workflow phases (prepare → analyze → investigate → clarify → verify → document)</skill>
   <skill name="requirements-definition">Core methodology for specification (question scoring, FR format)</skill>
   <skill name="investigation-patterns">Evidence gathering for feasibility assessment</skill>
-  <skill name="serena-usage">Check existing patterns and memories via Serena MCP</skill>
   <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>
 <constraints>

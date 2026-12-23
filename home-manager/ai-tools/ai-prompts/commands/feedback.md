@@ -10,7 +10,6 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
   <skill use="patterns">core-patterns</skill>
   <skill use="workflow">execution-workflow</skill>
   <skill use="workflow">fact-check</skill>
-  <skill use="tools">serena-usage</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 <rules priority="critical">
@@ -21,7 +20,6 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
 </rules>
 <rules priority="standard">
   <rule>Use execution-workflow skill for code review methodology</rule>
-  <rule>Check Serena memories for existing patterns</rule>
   <rule>Target session operations, not git diff</rule>
 </rules>
 <parallelization inherits="parallelization-patterns#parallelization_readonly" />
@@ -38,51 +36,25 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
   </applicable_ai_principles>
 </ai_principles>
 <workflow>
-  <phase name="prepare">
-    <step order="1">
-      <action>Activate Serena project with activate_project</action>
-      <tool>Serena activate_project</tool>
-      <output>Project activated</output>
-    </step>
-    <step order="2">
-      <action>Check list_memories for relevant patterns</action>
-      <tool>Serena list_memories</tool>
-      <output>Full memory index</output>
-    </step>
-    <step order="3">
-      <action>Classify task type as "review". Apply memory_reading_by_task_type filter
-        (serena-usage skill): prioritize {project}-conventions → code-quality-* → architecture-*.
-        Filter the memory index from step 2 against these categories; record matched names.</action>
-      <tool>serena-usage#memory_reading_by_task_type (reference only)</tool>
-      <output>Filtered priority memory list for review tasks</output>
-    </step>
-    <step order="4">
-      <action>Load only memories matching the prioritized categories with read_memory;
-        skip categories absent from the index</action>
-      <tool>Serena read_memory</tool>
-      <output>Prioritized patterns loaded</output>
-    </step>
-
-  </phase>
   <phase name="analyze">
     <step order="1">
       <action>What was the previous command? (/define, /execute, /bug, /ask, other)</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>What files/work need to be reviewed?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>Which agents should run in parallel?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>What metrics are relevant for this mode?</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -90,32 +62,32 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
   <phase name="select">
     <step order="1">
       <action>Determine mode based on previous command</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>After /define: Execution plan feedback</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="3">
       <action>After /execute: Work content feedback</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="4">
       <action>After /bug: Investigation quality feedback</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="5">
       <action>After /ask: Answer accuracy feedback</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="6">
       <action>Other: Recent work feedback</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -124,12 +96,12 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
   <phase name="execute">
     <step order="1">
       <action>Launch all agents in parallel</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
     <step order="2">
       <action>Collect agent results</action>
-      <tool>Task tool and Serena read/search tools as needed</tool>
+      <tool>Task tool, Read and Grep as needed</tool>
       <output>Step result recorded for the phase</output>
     </step>
 
@@ -150,25 +122,6 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <action>Apply recovery path or escalate with concrete blocker details</action>
       <tool>Retry policy and fallback strategy</tool>
       <output>Recovered flow or explicit blocker report</output>
-    </step>
-  </phase>
-  <phase name="persist">
-    <objective>Capture reusable review patterns to Serena memory</objective>
-    <step order="1">
-      <action>Evaluate memory_auto_creation_triggers: did this review reveal a recurring quality issue,
-        a reusable review pattern, or a project convention worth recording?
-        Call list_memories to check if a memory for this topic already exists.</action>
-      <tool>Serena list_memories, evaluation against trigger list</tool>
-      <output>Trigger match: yes/no; existing memory: yes/no</output>
-    </step>
-    <step order="2">
-      <action>If trigger matched: use edit_memory (existing topic) or write_memory (new topic).
-        For write_memory: prepend memory_content_format frontmatter (serena-usage skill)
-        with domain, status=active, created=YYYY-MM, last-verified=YYYY-MM.
-        For edit_memory on a memory lacking frontmatter: add it, updating last-verified.
-        If no trigger matched: output "persist: no triggers matched — skip"</action>
-      <tool>Serena edit_memory or write_memory</tool>
-      <output>Memory entry updated with frontmatter (name listed), or explicit skip reason</output>
     </step>
   </phase>
 </workflow>
