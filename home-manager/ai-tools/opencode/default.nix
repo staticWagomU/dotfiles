@@ -36,14 +36,7 @@ in
   programs.opencode = {
     enable = true;
     package = llmAgentsPkgs.opencode;
-    tui.theme = "dracula";
-    tui.scroll_speed = 3;
-    tui.scroll_acceleration.enabled = true;
-    tui.diff_style = "auto";
-    tui.keybinds.messages_half_page_down = "ctrl+d";
-    tui.keybinds.messages_half_page_up = "ctrl+u";
-    tui.keybinds.messages_next = "]";
-    tui.keybinds.messages_previous = "[";
+    # tui.json は管理しない（プラグインの追加で書き換わる）
   }
   // opencodeAgents;
 

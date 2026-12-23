@@ -16,6 +16,7 @@ in
   imports = [
     inputs.agent-skills.homeManagerModules.default
     ./config-files.nix
+    ./skills.nix
   ];
 
   home.username = username;
@@ -110,10 +111,9 @@ in
   # home.file.".gitconfig".text = builtins.readFile ../config/.gitconfig_other;
 
   # Claude Code config (individual files, not the whole directory)
+  # settings.json は管理しない（アプリやツールが書き換え、リンクが実ファイルに置き換わって反映が止まる）
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/CLAUDE.md";
-  home.file.".claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/settings.json";
   home.file.".claude/statusline.sh".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/statusline.sh";
   home.file.".claude/agents".source =
@@ -125,23 +125,13 @@ in
   home.file.".claude/scripts".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/scripts";
 
-  # Codex config (subset only; config.toml と動的データは管理しない)
+  # Codex config (subset only; config.toml、hooks.json と動的データは管理しない)
   home.file.".codex/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/AGENTS.md";
-  home.file.".codex/hooks.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/hooks.json";
   home.file.".codex/keybindings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/keybindings.json";
   home.file.".codex/agents".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/agents";
-
-  programs.agent-skills = {
-    enable = true;
-    sources.local.path = ../config/agents/skills;
-    skills.enableAll = true;
-    targets.claude.enable = true;
-    targets.codex.enable = true;
-  };
 
   # Gemini settings (auth情報は含めない)
   # home.file.".gemini/settings.json".source =

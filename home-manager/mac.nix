@@ -108,7 +108,7 @@ in
     };
 
     daily-harvest = {
-      enable = true;
+      enable = false; # 手元で launchctl disable 済み。有効のままだと反映が最後で失敗する
       config = {
         Label = "com.user.daily-harvest";
         ProgramArguments = [
