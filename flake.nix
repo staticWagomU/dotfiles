@@ -264,7 +264,7 @@
     nix-search-tv.url = "github:3timeslazy/nix-search-tv";
     lophius.url = "github:ogaken-1/lophius.fish";
 
-    # AI tools (opencode / oh-my-openagent) — takeokunn/nixos-configuration 由来
+    # AI tools (opencode) — takeokunn/nixos-configuration 由来
     mcp-servers-nix = {
       url = "github:natsukium/mcp-servers-nix";
       inputs.nixpkgs.follows = "nixpkgs";
