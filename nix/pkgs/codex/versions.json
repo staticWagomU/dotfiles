@@ -1,8 +1,11 @@
 {
-  "latest": "0.104.0",
+  "latest": "0.177.4",
   "versions": {
     "0.104.0": {
       "srcHash": "sha256-spWb/msjl9am7E4UkZfEoH0diFbvAfydJKJQM1N1aoI="
+    },
+    "0.177.4": {
+      "srcHash": "sha256-KPYgvk+sJ68urq3E+J/HlvAhv18s21kSCJ0f+z62ABA="
     }
   }
 }
