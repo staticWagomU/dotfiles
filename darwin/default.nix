@@ -101,7 +101,6 @@
       "calendrop-app/tap/calendrop"
       "pakerwreah/calendr/calendr"
       "cleanshot"
-      "cmux"
       # "cyberduck"
       # "drawio"
       "dropbox"
