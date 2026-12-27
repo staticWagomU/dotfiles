@@ -75,11 +75,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798229229,
-        "narHash": "sha256-XXaPwdRSSkZbk5tPyK+tc9kY6ws9KoG3wDxirTv/WMw=",
+        "lastModified": 1798297200,
+        "narHash": "sha256-hPUsnwXlqHLL5whFxCGKC6mDLKJF0YZpTC9UEMui504=",
         "owner": "arto-app",
         "repo": "Arto",
-        "rev": "43f1ed911ae68affa8f494e94eca4f4940babfc5",
+        "rev": "c5d7999770cadf7de2e90d7985445841169f4915",
         "type": "github"
       },
       "original": {
@@ -1854,11 +1854,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798232971,
-        "narHash": "sha256-Fe1TK0PYirepjemIV0keRwFyMC1VwcgfEMXzJIvgrnA=",
+        "lastModified": 1798318320,
+        "narHash": "sha256-CfBjKWQ5FmasLarOZcAhacavGheV/XcfM+tSXSNgjEM=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "1fbbdc70400ca3e528604bae389c55e78e03b5a7",
+        "rev": "3e147435b7e3adf9f6ad13d6784c7122920cbdf0",
         "type": "github"
       },
       "original": {
@@ -2029,11 +2029,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798258111,
-        "narHash": "sha256-ZZpncp3LioNppkYrUZq2l+Xb3+U2LFR8hkwO5HYCDDQ=",
+        "lastModified": 1798332555,
+        "narHash": "sha256-9G7V9HRwMsZO79LJRXl+Z8XBHCdIEbzKtrj096yNwtk=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "771c2a69cf844dbf47b1e128fe1d47dcc6fd4644",
+        "rev": "b16fbfcb98be40b56e1728dba37f5736d5346565",
         "type": "github"
       },
       "original": {
@@ -2086,11 +2086,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798243482,
-        "narHash": "sha256-U3+D5iIiaHvM1q4b9miuvpH0IPDt9QUiuNFxZ2JLJZk=",
+        "lastModified": 1798329759,
+        "narHash": "sha256-a7issfmZFP/Ko1jxIYOUST3XLNqMfYnkpqDCqOyFlxM=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "a8b728d4f0add101363f1efe38917a7da7ca7743",
+        "rev": "d5c0ce79dd6f5af82a506fde530b1d28a728a044",
         "type": "github"
       },
       "original": {
@@ -2102,11 +2102,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798241506,
-        "narHash": "sha256-229gSBwglI1dAppUI4+ft5Tw/CpA0XXKGcTYUkXFwE8=",
+        "lastModified": 1798248075,
+        "narHash": "sha256-WuB/lxGQRuWUb1fn3o+4fSvP9AxE3fLnAL49DShqsnM=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "0a0ed4e8a58d1bad588733f80dc6f421bdacb7f2",
+        "rev": "fccbf6028b2cb197d295a64d4f968dfe53d0590f",
         "type": "github"
       },
       "original": {
@@ -2327,11 +2327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798257765,
-        "narHash": "sha256-h7KkSQKmgdRKRZydSOw5RmGMqG4rshstHv0sj5sGSXM=",
+        "lastModified": 1798291217,
+        "narHash": "sha256-03AYt6jE50kDA5nMXUXSnJqcCDJ7pzFE9TNc60O/a0I=",
         "owner": "takeokunn",
         "repo": "nur-packages",
-        "rev": "7c88a6144a911f1d17ce5343abd1be5298d5a680",
+        "rev": "a2b4cca39c35420d11f4c292f4a3e136b06b6c6b",
         "type": "github"
       },
       "original": {
@@ -3740,11 +3740,11 @@
         "vim-src": "vim-src"
       },
       "locked": {
-        "lastModified": 1798178555,
-        "narHash": "sha256-wymXwV6TIQlLENIoaE942X9jYDLwQtxxIf6auR3dWaw=",
+        "lastModified": 1798265375,
+        "narHash": "sha256-h5Tg6fRvcDGq+PjMN7ROuSJ/MxmHmmz9hOS+FCIDkEs=",
         "owner": "kawarimidoll",
         "repo": "vim-overlay",
-        "rev": "187926b10a3e2ba05107e647d575d967fd620658",
+        "rev": "50b086a1ae131da4e26df47c80c209b5a237d9c6",
         "type": "github"
       },
       "original": {
@@ -3756,11 +3756,11 @@
     "vim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798143230,
-        "narHash": "sha256-KD2cPn8wGRrpnF3tLEWG1IFt3cz4JLM0le3HcCnwZ4s=",
+        "lastModified": 1798214726,
+        "narHash": "sha256-kI34SiLefbymZ/qwXRU0wtYxBCWdSZRNx/RhppOd/0c=",
         "owner": "vim",
         "repo": "vim",
-        "rev": "41c2ab31138b282c8bc31e6162e6d088e797ae35",
+        "rev": "040a313aa9003a5a47ce9e4cdd112b8cd064d1d8",
         "type": "github"
       },
       "original": {
