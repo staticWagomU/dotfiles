@@ -217,6 +217,16 @@
                 ./home-manager/ai-tools.nix
               ];
             };
+
+            Desktop = mkHomeConfig {
+              username = "wagomu";
+              hostname = "Desktop";
+              system = "x86_64-linux";
+              modules = [
+                ./home-manager/common.nix
+                ./home-manager/linux.nix
+              ];
+            };
           };
 
         };
