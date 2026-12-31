@@ -75,11 +75,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798591981,
-        "narHash": "sha256-rQEItRHtJtkUwKEV0gNWKKYbFRPOiP4Vn4Lt9ytjWTg=",
+        "lastModified": 1798690639,
+        "narHash": "sha256-y8evRszhDEm/jEojFI5PQvRLQ1DzaOnbeaee8IXC9sA=",
         "owner": "arto-app",
         "repo": "Arto",
-        "rev": "4644647a9ca498c213f1a58dd27f5aac26c42c87",
+        "rev": "60eb7cb2f2970b0fdbf5ef68d91156776525d316",
         "type": "github"
       },
       "original": {
@@ -1854,11 +1854,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798563386,
-        "narHash": "sha256-0NUC9n8Oj0yaYyabr0HynEitTsJxquvUWk6gJB2CtrQ=",
+        "lastModified": 1798669438,
+        "narHash": "sha256-vOe1UKsJoDuuikPuk9wJI4FnR8smdBpCLDer9UTcg4g=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "89a5a90091912998f1c9f63cefd6c093e4a222e4",
+        "rev": "aa77b7bdde622e042b505089bc7929871b8c6a5f",
         "type": "github"
       },
       "original": {
@@ -2006,11 +2006,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798600324,
-        "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
+        "lastModified": 1798625128,
+        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
+        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
         "type": "github"
       },
       "original": {
@@ -2029,11 +2029,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798603979,
-        "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+        "lastModified": 1798691392,
+        "narHash": "sha256-3ueAGHeXMYvGpSsn4FEyvNnmBIQ8h8LFyRbHHMFJm4Y=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+        "rev": "c1f488920b96c6f9fcf7724b9de005b778762009",
         "type": "github"
       },
       "original": {
@@ -2086,11 +2086,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798588971,
-        "narHash": "sha256-4ai+FItcMCu3lA4rqtRxXH22zDM6t24sOB9TpOZyGyE=",
+        "lastModified": 1798675357,
+        "narHash": "sha256-rium+bwJJvnrz0WWLcwM2nYEzVhkg+ZXLRnqjPBrtZg=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "28cce910aab26a7b01f25205c1407b577f724acc",
+        "rev": "313d0e8e1e3f3c223bca91bb5083dccb40021e18",
         "type": "github"
       },
       "original": {
@@ -2102,11 +2102,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798575188,
-        "narHash": "sha256-kcLMMuT25spNMF7NsAibb9pZZuqcLbKlFEzZVGq2nsM=",
+        "lastModified": 1798662627,
+        "narHash": "sha256-Uzs3nwuxcr+Lpep19uHcATJtgPZGTRy+zxRPZYSgVu0=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "90c88882d50cb28b149de22ba75faed0d9b191f3",
+        "rev": "ca15f20718d9f4aa4e29590473733680427f7521",
         "type": "github"
       },
       "original": {
@@ -2178,11 +2178,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "lastModified": 1798263493,
+        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
         "type": "github"
       },
       "original": {
@@ -2241,11 +2241,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -2327,11 +2327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798603830,
-        "narHash": "sha256-CAagxiuDgjRdcc9EFxAK4hImr11cnc+n8aXp/wG1sPs=",
+        "lastModified": 1798689774,
+        "narHash": "sha256-fWgIs2doUHm/F6Vu2SlV1w5HDkGN08LbRyjWoXejM/Y=",
         "owner": "takeokunn",
         "repo": "nur-packages",
-        "rev": "fc504bcd395c0e253cb39e2f5ff78d09c1ec245c",
+        "rev": "0475df4df705abec86371b74654cbde7490b141e",
         "type": "github"
       },
       "original": {
@@ -2701,10 +2701,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797842411,
-        "narHash": "sha256-8nGcDiriZBI7ROvf+UuLGXMeDtNvRxAADfAHt90TKMo=",
+        "lastModified": 1798450514,
+        "narHash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI=",
         "ref": "refs/heads/master",
-        "rev": "eb3ba250edb172dd250eb0665c8e46b39f6a7e8d",
+        "rev": "59def1d7dacad833286281f8bfa4c8da6a549088",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/oxalica/rust-overlay"
@@ -3740,11 +3740,11 @@
         "vim-src": "vim-src"
       },
       "locked": {
-        "lastModified": 1798265375,
-        "narHash": "sha256-h5Tg6fRvcDGq+PjMN7ROuSJ/MxmHmmz9hOS+FCIDkEs=",
+        "lastModified": 1798618081,
+        "narHash": "sha256-6Wx+zgRoUkhz60iwRzEuYZ9UYMgKbecPIw7jH+OcZK8=",
         "owner": "kawarimidoll",
         "repo": "vim-overlay",
-        "rev": "50b086a1ae131da4e26df47c80c209b5a237d9c6",
+        "rev": "f5fd35626606fbb9b08e8c70e9a7f70619ef8de7",
         "type": "github"
       },
       "original": {
@@ -3756,11 +3756,11 @@
     "vim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798214726,
-        "narHash": "sha256-kI34SiLefbymZ/qwXRU0wtYxBCWdSZRNx/RhppOd/0c=",
+        "lastModified": 1798563934,
+        "narHash": "sha256-3k5T6w/0fTJqY0esz76TTu7blqpfhO7eXSJpZKN8z/A=",
         "owner": "vim",
         "repo": "vim",
-        "rev": "040a313aa9003a5a47ce9e4cdd112b8cd064d1d8",
+        "rev": "468db426c917990fe5a0063931a739c6b14c319f",
         "type": "github"
       },
       "original": {
