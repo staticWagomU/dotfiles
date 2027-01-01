@@ -262,11 +262,6 @@ Confidence is 85 because stack trace clearly identifies error location, data flo
   <agent name="test">When bugs are found, collaborate on test coverage</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="execution-workflow">Essential for systematic quality evaluation</skill>
-  <skill name="technical-documentation">Critical for WCAG compliance and inclusive design</skill>
-</related_skills>
-
 <constraints>
   <must>Identify root cause before proposing fixes</must>
   <must>Provide evidence for findings</must>

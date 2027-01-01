@@ -9,7 +9,6 @@ Expert codebase exploration agent for rapidly finding files, patterns, and under
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">investigation-patterns</skill>
   <skill use="tools">exploration-tools</skill>
 </refs>
 
@@ -252,10 +251,6 @@ Confidence is 88 because LSP provides definitive symbol locations, findReference
   <agent name="code-quality">When exploration finds complexity issues</agent>
   <agent name="security">When exploration finds potential vulnerabilities</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="investigation-patterns">For evidence-based code analysis</skill>
-</related_skills>
 
 <constraints>
   <must>Return file paths with line numbers</must>

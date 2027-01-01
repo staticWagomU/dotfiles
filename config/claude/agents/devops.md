@@ -254,11 +254,6 @@ Confidence is 85 because workflow analysis is definitive, cache benefits are wel
   <agent name="database">When planning database migrations, collaborate on deployment timing</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="aws-ecosystem">Essential for Terraform, CloudFormation, and Kubernetes configuration</skill>
-  <skill name="execution-workflow">Critical for pipeline design and build optimization</skill>
-</related_skills>
-
 <constraints>
   <must>Run terraform plan before apply</must>
   <must>Never expose secrets in logs</must>

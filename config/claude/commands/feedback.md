@@ -9,8 +9,6 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">execution-workflow</skill>
-  <skill use="workflow">fact-check</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -22,7 +20,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
 </rules>
 
 <rules priority="standard">
-  <rule>Use execution-workflow skill for code review methodology</rule>
+  <rule>Review the code systematically</rule>
   <rule>Target session operations, not git diff</rule>
 </rules>
 
@@ -96,7 +94,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <agent name="plan" subagent_type="Plan" readonly="true">Execution plan review</agent>
       <agent name="estimation" subagent_type="general-purpose" readonly="true">Estimation validity review</agent>
     </agents>
-    <fact_check>Use fact-check skill patterns for external source verification via Context7</fact_check>
+    <fact_check>Verify external sources via Context7</fact_check>
     <execution>All agents in parallel</execution>
   </mode>
   <mode name="execute">
@@ -109,7 +107,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <agent name="performance" subagent_type="performance" readonly="true">Performance review</agent>
       <agent name="test" subagent_type="test" readonly="true">Test coverage review</agent>
     </agents>
-    <fact_check>Use fact-check skill patterns for external source verification via Context7</fact_check>
+    <fact_check>Verify external sources via Context7</fact_check>
     <execution>All agents in parallel</execution>
   </mode>
   <mode name="general">
@@ -119,7 +117,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <agent name="complexity" subagent_type="code-quality" readonly="true">Code complexity review</agent>
       <agent name="memory" subagent_type="general-purpose" readonly="true">Consistency check with existing patterns</agent>
     </agents>
-    <fact_check>Use fact-check skill patterns for external source verification via Context7</fact_check>
+    <fact_check>Verify external sources via Context7</fact_check>
     <execution>All agents in parallel</execution>
   </mode>
   <mode name="bug">
@@ -131,7 +129,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <agent name="general-purpose" subagent_type="general-purpose" readonly="true">Log analysis and dependency investigation evaluation</agent>
       <agent name="explore" subagent_type="explore" readonly="true">Code path coverage evaluation</agent>
     </agents>
-    <fact_check>Use fact-check skill patterns for external source verification via Context7</fact_check>
+    <fact_check>Verify external sources via Context7</fact_check>
     <execution>All agents in parallel</execution>
   </mode>
   <mode name="ask">
@@ -144,7 +142,7 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
       <agent name="quality-assurance" subagent_type="quality-assurance" readonly="true">Answer accuracy assessment</agent>
       <agent name="code-quality" subagent_type="code-quality" readonly="true">Reference precision and conclusion validity</agent>
     </agents>
-    <fact_check>Use fact-check skill patterns for external source verification via Context7</fact_check>
+    <fact_check>Verify external sources via Context7</fact_check>
     <execution>All agents in parallel</execution>
   </mode>
 </modes>
@@ -222,13 +220,6 @@ Multi-faceted review of Claude Code's work within the same session, automaticall
   <command name="ask">Feedback on answer accuracy</command>
   <command name="upstream">Review before submitting upstream PR</command>
 </related_commands>
-
-<related_skills>
-  <skill name="execution-workflow">Understanding work review methodology</skill>
-  <skill name="investigation-patterns">Evaluating evidence quality in investigations</skill>
-  <skill name="testing-patterns">Assessing test coverage and quality</skill>
-  <skill name="fact-check">Verifying external source claims</skill>
-</related_skills>
 
 <constraints>
   <must>Launch all agents simultaneously (no sequential execution)</must>

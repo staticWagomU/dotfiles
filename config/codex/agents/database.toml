@@ -7,7 +7,6 @@ Expert database agent for schema design, index optimization, query performance, 
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="tools">context7-usage</skill>
-  <skill use="domain">sql-ecosystem</skill>
 </refs>
 
 <rules priority="critical">
@@ -253,10 +252,6 @@ Confidence is 85 because N+1 patterns are clearly identifiable through code anal
   <agent name="performance">When query optimization requires profiling, collaborate on performance metrics</agent>
   <agent name="devops">When planning migrations, coordinate deployment strategy</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="investigation-patterns">Essential for schema design, normalization, and index planning</skill>
-</related_skills>
 
 <constraints>
   <must>Use EXPLAIN before optimizing</must>

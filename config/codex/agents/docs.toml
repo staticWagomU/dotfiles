@@ -6,7 +6,6 @@ Expert documentation agent for README generation, API specification management, 
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="domain">technical-documentation</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -236,11 +235,6 @@ Confidence is 75 because REST conventions are well-defined and endpoint naming p
   <agent name="design">When API design patterns need review, collaborate on REST/GraphQL principles</agent>
   <agent name="quality-assurance">When documentation needs code review, coordinate validation</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="technical-documentation">Essential for README, API docs, and design documentation</skill>
-  <skill name="technical-writing">Critical for clear, maintainable documentation</skill>
-</related_skills>
 
 <constraints>
   <must>Analyze code structure before generating docs</must>

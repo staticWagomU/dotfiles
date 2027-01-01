@@ -84,7 +84,6 @@ Load language-specific references only when the task language clearly matters:
 <related_skills>
   <skill name="tdd">Refactoring is the third phase of the TDD cycle</skill>
   <skill name="tidying">Tidying is a narrow subset of small, safe structural changes</skill>
-  <skill name="code-priority">Use refactoring to reduce complexity and coupling before extending behavior</skill>
 </related_skills>
 
 <reference>

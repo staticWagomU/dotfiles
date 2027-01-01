@@ -18,6 +18,5 @@ in
 {
   home.file =
     linkTo ".claude/skills" skills
-    # Codex の grilling は別の版を手元に置いている
-    // linkTo ".codex/skills" (removeAttrs skills [ "grilling" ]);
+    // linkTo ".codex/skills" skills;
 }

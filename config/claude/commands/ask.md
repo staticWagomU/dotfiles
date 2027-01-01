@@ -9,8 +9,6 @@ Provide accurate, evidence-based answers to project questions through fact-based
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">investigation-patterns</skill>
-  <skill use="workflow">fact-check</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -23,7 +21,7 @@ Provide accurate, evidence-based answers to project questions through fact-based
 </rules>
 
 <rules priority="standard">
-  <rule>Use investigation-patterns skill for systematic analysis</rule>
+  <rule>Analyze the evidence systematically</rule>
   <rule>Delegate to appropriate agents in parallel</rule>
   <rule>Provide file:line references for all findings</rule>
 </rules>
@@ -43,7 +41,7 @@ Provide accurate, evidence-based answers to project questions through fact-based
     <step>1. Delegate to explore agent: find relevant files and codebase structure</step>
     <step>2. Delegate to design agent: evaluate architecture and component relationships</step>
     <step>3. Delegate to performance agent: identify performance-related aspects (if applicable)</step>
-    <step>4. Use fact-check skill patterns: verify external references via Context7 and WebSearch</step>
+    <step>4. Verify external references via Context7 and WebSearch</step>
   </phase>
   <reflection_checkpoint id="investigation_quality">
     <question>Have I gathered sufficient evidence from investigation?</question>
@@ -170,9 +168,7 @@ Provide accurate, evidence-based answers to project questions through fact-based
 </related_commands>
 
 <related_skills>
-  <skill name="investigation-patterns">Core skill for systematic evidence-based analysis</skill>
   <skill name="context7-usage">Verify library documentation for accuracy</skill>
-  <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
 </related_skills>
 
 <constraints>

@@ -233,10 +233,6 @@ Confidence is 80 because N+1 pattern is clearly identifiable through code analys
   <agent name="code-quality">When refactoring for performance, coordinate complexity metrics</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="investigation-patterns">Essential for complexity analysis and bottleneck identification</skill>
-</related_skills>
-
 <constraints>
   <must>Measure before optimizing</must>
   <must>Base on profiling data</must>

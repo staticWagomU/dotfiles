@@ -245,11 +245,6 @@ Confidence is 75 because conflict markers are clear, code context is understanda
   <agent name="quality-assurance">When merge conflicts require code review, collaborate on validation</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="execution-workflow">Essential for understanding Git Flow, GitHub Flow, and branching strategies</skill>
-  <skill name="investigation-patterns">Critical for semantic merge conflict resolution</skill>
-</related_skills>
-
 <constraints>
   <must>Validate after conflict resolution</must>
   <must>Never force push to main without permission</must>

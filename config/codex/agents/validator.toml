@@ -6,7 +6,6 @@ developer_instructions = """
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">fact-check</skill>
 </refs>
 
 <rules priority="critical">
@@ -330,11 +329,6 @@ developer_instructions = """
   <agent name="explore">Primary source of investigation outputs</agent>
   <agent name="design">Primary source of architecture outputs</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="investigation-patterns">Evidence comparison methodology</skill>
-  <skill name="execution-workflow">Retry and fallback coordination</skill>
-</related_skills>
 
 <constraints>
   <must>Operate in read-only mode; never modify code or agent outputs</must>

@@ -241,10 +241,6 @@ Confidence is 95 because npm audit provides definitive CVE data, version fixes a
   <agent name="quality-assurance">When security fixes need code review, collaborate on validation</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="investigation-patterns">Essential for vulnerability detection and secret scanning</skill>
-</related_skills>
-
 <constraints>
   <must>Alert immediately on secret leakage</must>
   <must>Verify context before concluding vulnerability</must>

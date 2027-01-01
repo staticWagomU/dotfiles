@@ -9,7 +9,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="domain">technical-documentation</skill>
 </refs>
 
 <rules priority="critical">
@@ -133,10 +132,6 @@ Output results from other commands (/define, /ask, /bug, etc.) as markdown files
   <command name="ask">Primary source for RESEARCH.md output</command>
   <command name="bug">Primary source for RESEARCH.md output</command>
 </related_commands>
-
-<related_skills>
-  <skill name="technical-documentation">Formatting and structuring markdown output</skill>
-</related_skills>
 
 <file_mapping>
   <default_output_dir>project root</default_output_dir>

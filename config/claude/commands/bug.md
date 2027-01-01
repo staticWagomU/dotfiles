@@ -9,8 +9,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">investigation-patterns</skill>
-  <skill use="workflow">fact-check</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -23,7 +21,7 @@ Identify root causes from error messages and anomalous behavior, providing fact-
 </rules>
 
 <rules priority="standard">
-  <rule>Use investigation-patterns skill for debugging methodology</rule>
+  <rule>Investigate the failure systematically</rule>
   <rule>Delegate investigations to debug agent</rule>
   <rule>Report honestly if cause cannot be identified</rule>
   <rule>Verify similar implementations nearby</rule>
@@ -45,7 +43,7 @@ Identify root causes from error messages and anomalous behavior, providing fact-
     <step>1. Delegate to quality-assurance agent: analyze stack trace, error patterns</step>
     <step>2. Delegate to explore agent: find error location and related code paths</step>
     <step>3. Delegate to general-purpose agent: analyze logs and dependencies</step>
-    <step>4. Use fact-check skill patterns: verify external documentation references via Context7</step>
+    <step>4. Verify external documentation references via Context7</step>
     <step>5. Analyze error location details from agent findings</step>
     <step>6. Review dependencies and imports</step>
     <step>7. Check config files and recent changes</step>
@@ -187,12 +185,6 @@ Identify root causes from error messages and anomalous behavior, providing fact-
   <command name="define">When bug fix requires requirements specification</command>
   <command name="execute">When ready to implement fix after investigation</command>
 </related_commands>
-
-<related_skills>
-  <skill name="investigation-patterns">Core debugging methodology</skill>
-  <skill name="testing-patterns">Understand test failures and coverage gaps</skill>
-  <skill name="fact-check">External source verification using Context7 and WebSearch</skill>
-</related_skills>
 
 <constraints>
   <must>Keep all operations read-only</must>

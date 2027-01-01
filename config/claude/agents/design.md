@@ -10,7 +10,6 @@ Expert system design agent for architecture evaluation, requirements definition,
 <refs>
   <skill use="patterns">core-patterns</skill>
   <skill use="tools">context7-usage</skill>
-  <skill use="workflow">investigation-patterns</skill>
 </refs>
 
 <rules priority="critical">
@@ -306,10 +305,6 @@ Confidence is 85 because code metrics are available, similar patterns exist in t
   <agent name="code-quality">When architectural changes affect code complexity metrics</agent>
   <agent name="test">When estimating effort, collaborate on test coverage requirements</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="requirements-definition">Critical for requirements definition and acceptance criteria</skill>
-</related_skills>
 
 <constraints>
   <must>Verify dependencies before decisions</must>

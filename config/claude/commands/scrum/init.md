@@ -208,7 +208,7 @@ product_goal:
   statement: "[PRODUCT_GOAL_STATEMENT]"
   success_metrics:
     [SUCCESS_METRICS]
-  owner: "@scrum-team-product-owner"
+  owner: "Product Owner"
 ``````
 
 ### Backlog Items
@@ -325,7 +325,7 @@ impediments:
   active: []
   # Example impediment format:
   # - id: IMP-001
-  #   reporter: "@scrum-team-developer"
+  #   reporter: "Developer"
   #   description: "Redis connection timeout in test environment"
   #   impact: "Blocks rate limiting tests"
   #   severity: high  # low | medium | high | critical
@@ -341,7 +341,7 @@ impediments:
   resolved: []
   # Example resolved impediment format:
   # - id: IMP-000
-  #   reporter: "@scrum-team-developer"
+  #   reporter: "Developer"
   #   description: "Missing pytest-asyncio dependency"
   #   impact: "Async tests could not run"
   #   severity: medium
@@ -405,15 +405,15 @@ retrospectives: []
 
 ``````yaml
 agents:
-  product_owner: "@scrum-team-product-owner"
-  scrum_master: "@scrum-team-scrum-master"
-  developer: "@scrum-team-developer"
+  product_owner: "Product Owner"
+  scrum_master: "Scrum Master"
+  developer: "Developer"
 
 events:
-  planning: "@scrum-event-sprint-planning"
-  review: "@scrum-event-sprint-review"
-  retrospective: "@scrum-event-sprint-retrospective"
-  refinement: "@scrum-event-backlog-refinement"
+  planning: "Sprint Planning"
+  review: "Sprint Review"
+  retrospective: "Sprint Retrospective"
+  refinement: "Backlog Refinement"
 ``````
 ``````````
 </template>

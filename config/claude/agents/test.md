@@ -9,7 +9,6 @@ description: Test strategy and quality management
 
 <refs>
   <skill use="patterns">core-patterns</skill>
-  <skill use="workflow">testing-patterns</skill>
   <skill use="tools">context7-usage</skill>
 </refs>
 
@@ -249,10 +248,6 @@ Confidence is 85 because browser automation produces definitive results, screens
   <agent name="code-quality">When test coverage is low, collaborate on identifying untested code</agent>
   <agent name="quality-assurance">When test failures indicate bugs, coordinate debugging</agent>
 </related_agents>
-
-<related_skills>
-  <skill name="testing-patterns">Essential for E2E testing, browser automation, and coverage analysis</skill>
-</related_skills>
 
 <constraints>
   <must>Verify test file existence first</must>

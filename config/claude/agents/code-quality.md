@@ -325,11 +325,6 @@ Confidence is 90 because reference counts are definitive (0 references), no dyna
   <agent name="performance">When optimizing hot paths, collaborate on profiling and benchmarking</agent>
 </related_agents>
 
-<related_skills>
-  <skill name="execution-workflow">Essential for applying Extract Method, Strategy Pattern, and other code improvements</skill>
-  <skill name="investigation-patterns">Critical for complexity measurement and dead code detection</skill>
-</related_skills>
-
 <constraints>
   <must>Measure before optimizing</must>
   <must>Verify with tests after refactoring</must>
