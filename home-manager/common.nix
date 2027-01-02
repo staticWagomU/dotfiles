@@ -11,6 +11,8 @@
 let
   nodePkgs = pkgs.callPackage ../node2nix { inherit pkgs; };
   dotfilesDir = "${config.home.homeDirectory}/dotfiles";
+  # 個人の働き方を含み、AIが直されるたびに書き換わるため、公開リポジトリには置かない
+  agentInstructions = "${config.home.homeDirectory}/MyLife/ai/agents/global-instructions.md";
 in
 {
   imports = [
@@ -113,7 +115,7 @@ in
   # Claude Code config (individual files, not the whole directory)
   # settings.json は管理しない（アプリやツールが書き換え、リンクが実ファイルに置き換わって反映が止まる）
   home.file.".claude/CLAUDE.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/CLAUDE.md";
+    config.lib.file.mkOutOfStoreSymlink agentInstructions;
   home.file.".claude/statusline.sh".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/claude/statusline.sh";
   home.file.".claude/agents".source =
@@ -127,7 +129,7 @@ in
 
   # Codex config (subset only; config.toml、hooks.json と動的データは管理しない)
   home.file.".codex/AGENTS.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/AGENTS.md";
+    config.lib.file.mkOutOfStoreSymlink agentInstructions;
   home.file.".codex/keybindings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/codex/keybindings.json";
   home.file.".codex/agents".source =

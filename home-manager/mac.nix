@@ -131,11 +131,15 @@ in
       };
     };
 
-    weekly-review = {
+    corrections-review = {
       enable = true;
       config = {
-        Label = "com.user.weekly-review";
-        ProgramArguments = [ "${scriptsDir}/weekly-review.sh" ];
+        Label = "com.user.corrections-review";
+        ProgramArguments = [
+          "/usr/bin/python3"
+          "-IB"
+          "${homeDir}/.ai/MyLife/corrections-review/corrections_review.py"
+        ];
         StartCalendarInterval = [
           {
             Weekday = 1;
@@ -143,8 +147,8 @@ in
             Minute = 0;
           }
         ];
-        StandardOutPath = "/tmp/weekly-review.log";
-        StandardErrorPath = "/tmp/weekly-review.error.log";
+        StandardOutPath = "${homeDir}/.ai/MyLife/corrections-review/run.log";
+        StandardErrorPath = "${homeDir}/.ai/MyLife/corrections-review/run.log";
         WorkingDirectory = "${homeDir}/MyLife";
         EnvironmentVariables = {
           PATH = "/usr/local/bin:/usr/bin:/bin:${homeDir}/.local/bin";
